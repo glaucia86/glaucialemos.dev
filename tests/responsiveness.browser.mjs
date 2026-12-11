@@ -85,7 +85,7 @@ for (const engine of (process.env.BROWSER_ENGINE === "webkit" ? [webkit] : [chro
         await page.evaluate(() => document.fonts.ready);
         const problems = await audit(page);
         assert.deepEqual(problems, [], problems.join("\n"));
-        if (options.viewport.width < 1440) {
+        if (options.viewport.width < 1200) {
           await page.locator(".menu-toggle").click();
           assert.ok(await page.locator("nav a").first().evaluate(el => el === document.activeElement));
           assert.ok(await page.locator("nav .motion-toggle").isVisible());

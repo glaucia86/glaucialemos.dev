@@ -85,6 +85,11 @@ describe("arquivo e telemetria do GitHub", () => {
     expect(repos[0]).toMatchObject({ nome: "r0", forks: 2, topicos: ["ai"], criado: "2015-05-01", atualizado: "2026-01-02" });
   });
 
+  it("preserva o arquivo completo quando a API devolve uma página incompleta", async () => {
+    vi.stubGlobal("fetch", respond({ [allReposUrl(1)]: page(10, 0, 130) }));
+    expect(await getAllRepos()).toEqual({ repos: fallback(Infinity), live: false });
+  });
+
   it("usa o projetos.json quando o arquivo falha", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     const { repos, live } = await getAllRepos();

@@ -1,5 +1,7 @@
 import "../../home.css";
 import "../../lumina.css";
+import { Highlights } from "@/components/Highlights";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +36,7 @@ type Props = { params: Promise<{ lang: string }> };
 // The old TV reads the channel's feed once a day.
 export const revalidate = 86400;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? getDictionary(lang).content.metadata : {}; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? pageMetadata(lang, "conteudo", getDictionary(lang).content.metadata) : {}; }
 
 function splitTitle(title: string) {
   const words = title.trim().split(/\s+/);
@@ -112,6 +114,8 @@ export default async function Content({ params }: Props) {
     </div>
 
     {/* Chapter 2 — Crystal rings */}
+    <Highlights lang={lang} expanded />
+
     <section className="chapter chapter--rings" id="aneis" aria-labelledby="rings-title">
       <div className="chapter__inner">
         <div className="chapter-head"><div>

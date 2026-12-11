@@ -10,8 +10,8 @@ import { CARD_NOW } from '@/lib/mars-records';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/pt/sobre', useSearchParams: () => new URLSearchParams(), useRouter: () => ({ replace: vi.fn() }), notFound: () => { throw new Error('not found'); } }));
 
-const role = 'Principal Software Engineer | AI Engineering';
-const taglines = { pt: 'Construindo soluções de IA e capacitando desenvolvedores.', en: 'Building AI solutions and empowering developers.', es: 'Construyendo soluciones de IA y potenciando a los desarrolladores.' };
+const role = 'Senior Software Engineer | AI Engineer';
+const taglines = { pt: 'Ajudo times a usar agentes de IA para escrever, testar e revisar código.', en: 'I help teams use AI agents to write, test and review code.', es: 'Ayudo a equipos a usar agentes de IA para escribir, probar y revisar código.' };
 const latestLabels = { pt: 'Experiência mais recente', en: 'Most recent experience', es: 'Experiencia más reciente' };
 
 describe('company-independent professional profile', () => {

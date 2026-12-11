@@ -1,11 +1,11 @@
 {
-  "followers": 4548,
+  "followers": 4568,
   "gists": 105,
-  "publicRepos": 561,
+  "publicRepos": 569,
   "since": 2012,
-  "originals": 319,
-  "stars": 6882,
-  "forks": 1125,
+  "originals": 325,
+  "stars": 6905,
+  "forks": 1130,
   "languages": [
     {
       "name": "JavaScript",
@@ -13,7 +13,7 @@
     },
     {
       "name": "TypeScript",
-      "count": 69
+      "count": 74
     },
     {
       "name": "C#",
@@ -24,11 +24,11 @@
       "count": 17
     },
     {
-      "name": "CSS",
-      "count": 9
+      "name": "Python",
+      "count": 10
     },
     {
-      "name": "Python",
+      "name": "CSS",
       "count": 9
     },
     {
@@ -87,17 +87,18 @@
     },
     {
       "year": 2026,
-      "count": 20
+      "count": 26
     }
   ],
-  "mergedPrs": 88,
+  "mergedPrs": 85,
   "prsByRepo": {
+    "Azure-Samples/serverless-chat-langchainjs": 12,
     "Bullas/girls-in-tech-brazil": 1,
+    "PacktPublishing/Building-Agentic-AI-Apps-with-Next.js-and-TypeScript": 1,
     "Azure-Samples/microblog-ai-remix": 10,
     "Azure-Samples/llama-index-python": 1,
     "Azure/static-web-apps": 2,
     "Azure-Samples/azure-search-openai-demo": 1,
-    "Azure-Samples/serverless-chat-langchainjs": 11,
     "MicrosoftDocs/mslearn-build-api-azure-functions": 3,
     "MicrosoftDocs/node-essentials": 17,
     "microsoft/generative-ai-for-beginners": 6,
@@ -111,7 +112,6 @@
     "cyz/skilling": 2,
     "mvpsbr/livrocsharp": 1,
     "softchris/graphql-workshop-dotnet": 1,
-    "MicrosoftDocs/azure-dev-docs": 5,
     "CDCDev/CDC2019": 1,
     "CollabCodeTech/collabstore-frontend": 2,
     "plataforma-desafios-js/Plataforma-Desafios-JS-API": 1,

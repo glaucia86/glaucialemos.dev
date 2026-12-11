@@ -16,9 +16,10 @@ describe("redes sociais oficiais", () => {
     expect(Object.values(socialLinks).every((url) => !/twitch/i.test(url))).toBe(true);
   });
 
-  it("não contém menções à Twitch em src", () => {
+  it("não promove a Twitch nos canais do site", () => {
     const matches = readdirSync(sourceRoot, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
+      // Historical GitHub repository names and descriptions are mirrored verbatim.
+      .filter((entry) => entry.isFile() && entry.name !== "projetos.json")
       .map((entry) => join(entry.parentPath, entry.name))
       .filter((path) => /twitch/i.test(readFileSync(path, "utf8")));
     expect(matches).toEqual([]);

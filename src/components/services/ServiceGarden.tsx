@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { serviceHref } from '@/lib/aurelia-controls';
+import { serviceHref, waitlistHref } from '@/lib/aurelia-controls';
 import type { GardenRecord } from '@/lib/aurelia-records';
 import { bringIntoView, discover, emitEgg, onEgg } from '@/lib/eggs';
 import { play } from '@/lib/sfx';
@@ -46,14 +46,14 @@ export function ServiceGarden({records,copy,lang,waitlist,princeFace}:{records:G
     <div className="service-cards aurelia-cards">
       {records.map(({service,subject},index)=><article key={service.id} id={`service-${service.id}`} data-lit={lit[index]||undefined}>
         <div className="service-garden__stem" aria-hidden="true"><i/><i/><i/></div>
-        <span className="aurelia-kicker">{String(index+1).padStart(2,'0')}</span><h3>{service.titulo[lang]}</h3><p>{service.descricao[lang]}</p><a className="hero-link" href="#lista-de-espera">{waitlist}</a>
+        <span className="aurelia-kicker">{String(index+1).padStart(2,'0')}</span><h3>{service.titulo[lang]}</h3><p>{service.descricao[lang]}</p>{subject !== 'palestra' && <Link className="hero-link" href={waitlistHref(lang, subject)}>{waitlist}</Link>}
         <Link href={serviceHref(lang,subject)} className="hero-link">{copy.contact} <span aria-hidden="true">↗</span></Link>
       </article>)}
     </div>
     <p className="service-garden__status" role="status" hidden={!ready}>{complete?copy.completed:mobile?'':copy.progress.replace('{n}',String(count)).replace('{total}',String(records.length))}</p>
     {!mobile&&count>0&&<button type="button" className="aurelia-reset" onClick={()=>setLit(records.map(()=>false))}>{copy.reset}</button>}
     <details ref={vault} className="seed-vault" onToggle={event=>{if(event.currentTarget.open){discover('seed-vault');play('seed');}}}>
-      <summary><span aria-hidden="true">◇</span> {copy.seed}</summary><div className="seed-vault__body"><p>{copy.seedNote}</p><h3>{selected.service.titulo[lang]}</h3><p>{selected.service.descricao[lang]}</p><a className="hero-link" href="#lista-de-espera">{waitlist}</a><Link className="hero-link" href={serviceHref(lang,selected.subject)}>{copy.contact} ↗</Link>
+      <summary><span aria-hidden="true">◇</span> {copy.seed}</summary><div className="seed-vault__body"><p>{copy.seedNote}</p><h3>{selected.service.titulo[lang]}</h3><p>{selected.service.descricao[lang]}</p>{selected.subject !== 'palestra' && <Link className="hero-link" href={waitlistHref(lang, selected.subject)}>{waitlist}</Link>}<Link className="hero-link" href={serviceHref(lang,selected.subject)}>{copy.contact} ↗</Link>
       <button hidden={!ready} type="button" onClick={()=>emitEgg('seed-vault')}>{copy.open}</button></div>
     </details>
   </div>;

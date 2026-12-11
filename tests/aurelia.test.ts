@@ -4,6 +4,7 @@ import { ServiceGarden } from '@/components/services/ServiceGarden';
 import { AureliaScene, HOTSPOTS } from '@/components/services/AureliaScene';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getServicos } from '@/lib/data';
+import { waitlistHref } from '@/lib/aurelia-controls';
 import { gardenRecords, serviceHref, turnRing, ringsAligned } from '@/lib/aurelia-records';
 import { getDictionary } from '@/i18n/dictionaries';
 import { aurelia } from '@/i18n/aurelia';
@@ -30,7 +31,7 @@ describe('Aurélia — registros e interações', () => {
         expect(html).toContain(service.titulo[lang]);
         expect(html).toContain(serviceHref(lang,subject));
         expect(html).toContain(getDictionary(lang).services.waitlist);
-        expect(html).toContain('href="#lista-de-espera"');
+        if (subject !== 'palestra') expect(html).toContain(waitlistHref(lang,subject));
       }
       expect(html).toContain('<details');
       expect(html).not.toContain('type="submit"');

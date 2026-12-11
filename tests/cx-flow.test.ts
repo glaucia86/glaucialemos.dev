@@ -62,7 +62,8 @@ describe('CTA sempre presente', () => {
   it('quem chega por #contato pula a abertura e o portal abre direto', () => {
     expect(skipsBoot('#contato')).toBe(true);
     expect(skipsBoot('')).toBe(false);
-    for (const script of [bootScript, bootScriptFor(AURELIA_BOOT_KEY)]) expect(script).toContain('location.hash==="#contato"');
+    for (const script of [bootScript, bootScriptFor(AURELIA_BOOT_KEY)]) expect(script).toContain('location.hash.length>1');
+    expect(skipsBoot('#artigos')).toBe(true);
     expect(readFileSync('src/components/home/BootSequence.tsx', 'utf8')).toContain('!skipsBoot(location.hash)');
     expect(readFileSync('src/app/aurelia.css', 'utf8')).toMatch(/\.contact-portal__close \{[^}]*right: clamp/);
   });

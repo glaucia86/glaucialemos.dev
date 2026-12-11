@@ -1,0 +1,32 @@
+export const highlights = {
+  pt: {
+    proposal: 'Pedir proposta', lab: 'No laboratório', series: 'Construa seu primeiro servidor MCP',
+    intro: 'Da arquitetura do gateway à primeira ferramenta em TypeScript. Siga a série em português e experimente o código.',
+    parts: 'Ler a série', code: 'Ver código', latest: 'Projetos atualizados recentemente', cases: 'Estudos de caso',
+    price: 'Quanto cobrar por um prato?', priceBody: 'No restaurante fictício Sabor da Maria, o agente consulta os ingredientes e os custos em SQLite por meio de ferramentas MCP. Experimente alterar o preço de um ingrediente e conferir o efeito na margem do prato.',
+    approval: 'Duas aprovações, um orçamento', approvalBody: 'Duas compras de 7 mil podem passar pela mesma verificação de saldo de 10 mil. No Procurement Hub, reproduza a corrida entre as aprovações e confira o saldo no PostgreSQL após as duas transações.',
+    guide: 'Explorar o laboratório', book: 'Livro publicado', read: 'Ver na Amazon', by: 'Com Salim Laimeche',
+    bookBody: 'Como construir aplicações com agentes de IA, conectar ferramentas e levar o projeto à produção. Livro em inglês.',
+    kit: 'Kit para eventos', recommendations: 'Ler recomendações no LinkedIn',
+  },
+  en: {
+    proposal: 'Get a proposal', lab: 'In the lab', series: 'Build your first MCP server',
+    intro: 'From gateway architecture to your first TypeScript tool. Follow the series in Portuguese and try the code.',
+    parts: 'Read the series', code: 'View code', latest: 'Recently updated projects', cases: 'Case studies',
+    price: 'How much should a dish cost?', priceBody: 'At a fictional restaurant called Sabor da Maria, an agent uses MCP tools to look up ingredients and costs in SQLite. Change the price of an ingredient and check how it affects the margin on a dish.',
+    approval: 'Two approvals, one budget', approvalBody: 'Two purchases of 7,000 can both pass the same check against a budget of 10,000. Reproduce the race between approvals in Procurement Hub, then check the PostgreSQL balance after both transactions.',
+    guide: 'Explore the lab', book: 'Published book', read: 'View on Amazon', by: 'With Salim Laimeche',
+    bookBody: 'Build applications with AI agents, connect tools and move from prototype to production. Written in English.',
+    kit: 'Speaker kit', recommendations: 'Read recommendations on LinkedIn',
+  },
+  es: {
+    proposal: 'Pedir propuesta', lab: 'En el laboratorio', series: 'Crea tu primer servidor MCP',
+    intro: 'Desde la arquitectura del gateway hasta tu primera herramienta en TypeScript. Sigue la serie en portugués y prueba el código.',
+    parts: 'Leer la serie', code: 'Ver código', latest: 'Proyectos actualizados recientemente', cases: 'Casos prácticos',
+    price: '¿Cuánto cobrar por un plato?', priceBody: 'En el restaurante ficticio Sabor da Maria, el agente consulta los ingredientes y sus costes en SQLite mediante herramientas MCP. Cambia el precio de un ingrediente y comprueba el efecto en el margen del plato.',
+    approval: 'Dos aprobaciones, un presupuesto', approvalBody: 'Dos compras de 7 mil pueden superar la misma verificación de saldo de 10 mil. En Procurement Hub, reproduce la carrera entre las aprobaciones y comprueba el saldo en PostgreSQL después de ambas transacciones.',
+    guide: 'Explorar el laboratorio', book: 'Libro publicado', read: 'Ver en Amazon', by: 'Con Salim Laimeche',
+    bookBody: 'Cómo crear aplicaciones con agentes de IA, conectar herramientas y llevar el proyecto a producción. Libro en inglés.',
+    kit: 'Kit para eventos', recommendations: 'Leer recomendaciones en LinkedIn',
+  },
+};

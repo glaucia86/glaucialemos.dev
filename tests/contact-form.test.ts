@@ -43,7 +43,7 @@ describe("contato SSR e configuração", () => {
     expect(html).toContain(contactCopy[lang].purpose);
     expect(html).toContain(contactCopy[lang].consultancyMessage);
     expect(html).not.toContain('challenges.cloudflare.com');
-    expect(html).not.toContain('name="email"');
+    expect(html).toContain('name="email"');
   });
   it.each(['workshop', 'mentoria', 'palestra', 'consultoria'])('seleciona %s e mantém o formulário sem script externo no SSR', subject => {
     const html = renderToStaticMarkup(createElement(ContactForm, { copy: pt.services, lang: 'pt', enabled: true, siteKey: 'public-test', subject }));

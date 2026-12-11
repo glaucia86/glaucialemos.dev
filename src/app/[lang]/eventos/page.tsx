@@ -1,5 +1,7 @@
 import "../../home.css";
 import "../../atlas.css";
+import { SpeakerLinks } from "@/components/Highlights";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +34,7 @@ type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<s
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? getDictionary(lang).events.metadata : {};
+  return isLocale(lang) ? pageMetadata(lang, "eventos", getDictionary(lang).events.metadata) : {};
 }
 
 function splitTitle(title: string) {
@@ -125,6 +127,8 @@ export default async function Events({ params, searchParams }: Props) {
       years={timeline.map(({ year }) => ({ year, names: orbitOf(year, events).presencial.map((event) => event.nome), cities: places.filter((city) => city.first <= year).length, remote: timeline.filter((row) => row.year <= year).reduce((sum, row) => sum + row.remoto, 0) }))} />
 
     {/* Chapter 2 — The globe */}
+    <SpeakerLinks lang={lang} />
+
     <section className="chapter chapter--atlas" id="atlas" aria-labelledby="atlas-title">
       <div className="chapter__inner">
         <div className="chapter-head"><div>

@@ -1,5 +1,6 @@
 "use client";
 import { MOBILE_EGG_QUERY } from "@/lib/mobile-eggs";
+import { highlights } from '@/i18n/highlights';
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -48,6 +49,8 @@ export function SiteChrome({ lang, dictionary, children }: Readonly<{ lang: Loca
     const stop = whenBootDone(() => { timer = setTimeout(() => {
       let seen = true;
       try { seen = localStorage.getItem(SOUND_INVITE_KEY) === "1"; } catch { /* No storage: no invitation. */ }
+      // Small screens already have sound and radio controls. Keep the first view clear.
+      if (matchMedia(MOBILE_EGG_QUERY).matches || location.hash) return;
       if (!seen && !isSoundEnabled()) setInvite(true); else setGuideReady(true);
     }, 1500); });
     return () => { stop(); clearTimeout(timer); };
@@ -155,7 +158,7 @@ export function SiteChrome({ lang, dictionary, children }: Readonly<{ lang: Loca
     <DeepNight lang={lang} />
     <footer>
       <div className="footer-hud" aria-hidden="true"><span>GL-OS // GALÁXIA ENCANTADA</span><span className="footer-hud__signal"><i /><i /><i /><i /></span><span>{dictionary.holonet.credits.end}</span></div>
-      <div><strong>Glaucia Lemos</strong><p>{dictionary.footer.tagline}</p></div><SocialLinks labels={dictionary.footer.socialLabels} />
+      <div><strong>Glaucia Lemos</strong><p>{dictionary.footer.tagline}</p><Link className="footer-kit" href={`/${lang}/speaker-kit`}>{highlights[lang].kit}</Link></div><SocialLinks labels={dictionary.footer.socialLabels} />
       <small>© {new Date().getFullYear()} · {dictionary.footer.rights}<button type="button" className="footer-top" onClick={top}>{dictionary.holonet.credits.top} <span aria-hidden="true">↑</span></button></small>
       <p className="footer-notice">{dictionary.footer.independenceNotice}</p>
     </footer>

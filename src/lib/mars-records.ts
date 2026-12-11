@@ -1,4 +1,5 @@
 import './zod-config';
+import { professionalRole } from "@/data/profile";
 // Real records behind Marte's secrets. Nothing here is invented: every item points to its public source.
 import { z } from "zod";
 import registros from "@/data/marte-registros.json";
@@ -58,7 +59,7 @@ export const CARD_2018: CardLine[] = [
 ];
 export const CARD_NOW: CardLine[] = [
   { value: "Glaucia Lemos / glaucia_lemos86" }, { value: "" },
-  { label: "Work", value: "Principal Software Engineer | AI Engineering", color: "#ff4040" },
+  { label: "Work", value: professionalRole, color: "#ff4040" },
   { label: "Badges", value: "Microsoft MVP · OpenAI Codex Ambassador · Devin Ambassador", color: "#80ff80" },
   { label: "Book", value: "Packt co-author", color: "#ff884d" },
   { label: "YouTube", value: "https://www.youtube.com/@GlauciaLemos", color: "#ff1919" },

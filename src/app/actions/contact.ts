@@ -23,8 +23,8 @@ export async function submitContact(_previous: ContactState | null, data: FormDa
 
   // Delivered from the server through Resend (Web3Forms' free plan rejects server-side submissions).
   const service = contactOptions(lang).find(option => option.value === parsed.data.service)!;
-  const { name, company, linkedin, message } = parsed.data;
-  const text = `${mailLines([['Nome', name], ['Empresa', company], ['LinkedIn', linkedin], ['Interesse', `${service.label} (${service.value})`], ['Idioma', lang], ['Consentimento LGPD', 'sim']])}\n\n${message}`;
+  const { name, company, linkedin, email, message } = parsed.data;
+  const text = `${mailLines([['Nome', name], ['Empresa', company || '—'], ['E-mail', email || '—'], ['LinkedIn', linkedin || '—'], ['Interesse', `${service.label} (${service.value})`], ['Idioma', lang], ['Consentimento LGPD', 'sim']])}\n\n${message}`;
   const sent = await sendMail({ apiKey: config.apiKey!, from: config.from!, to: config.to! }, `Contato glaucialemos.dev — ${service.label}`, text);
   return sent ? { status: 'ok' } : { status: 'error', values };
 }

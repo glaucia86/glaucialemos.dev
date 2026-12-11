@@ -4,6 +4,7 @@ import Services from '@/app/[lang]/servicos/page';
 import * as data from '@/lib/data';
 import { getDictionary } from '@/i18n/dictionaries';
 
+vi.mock('@/lib/github', () => ({ getAllRepos: async () => ({ repos: data.getProjetos(), live: false }) }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/pt/servicos', useSearchParams: () => new URLSearchParams(), useRouter: () => ({ replace: vi.fn() }), notFound: () => { throw new Error('not found'); } }));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 const page = async (lang = 'pt', interesse: string | string[] = '') => renderToStaticMarkup(await Services({ params: Promise.resolve({ lang }), searchParams: Promise.resolve({ interesse }) }));
@@ -22,7 +23,7 @@ it.each(['pt', 'en', 'es'] as const)('keeps empty testimonials absent and chapte
   expect(html.split(getDictionary(lang).services.independent)).toHaveLength(3);
   expect(html.match(/class="aurelia-independent"/g)).toHaveLength(2);
   expect(html.indexOf('id="lista-de-espera"')).toBeLessThan(html.indexOf('id="contato"'));
-  expect(html).toContain('href="#lista-de-espera"');
+  expect(html).toContain('?interesse=workshop-corporativo#lista-de-espera');
 });
 it('inserts populated testimonials after proof and before garden with a chapter label', async () => {
   vi.spyOn(data, 'getDepoimentos').mockReturnValue([{ id: 'fixture', nome: 'Test fixture', cargo: 'Test role', texto: { pt: 'Apenas teste.', en: 'Test only.', es: 'Solo prueba.' } }]);

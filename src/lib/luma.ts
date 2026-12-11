@@ -45,7 +45,7 @@ export function upcoming(events: readonly LumaEvent[], now = new Date()) {
 
 export async function getUpcomingConnections(request: typeof fetch = fetch, now = new Date()): Promise<LumaEvent[]> {
   try {
-    const response = await request(lumaUrl("future"), { headers: { accept: "application/json" }, next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
+    const response = await request(lumaUrl("future"), { headers: { accept: "application/json" }, signal: AbortSignal.timeout(5000), next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
     if (response.ok) return upcoming(parseLuma(await response.json()), now);
   } catch { /* Offline: the snapshot below. */ }
   return upcoming(savedLuma().future, now);

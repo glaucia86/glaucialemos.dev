@@ -64,7 +64,7 @@ export function ColonyGrowth({ years, copy, sprout, newest, sproutArt, locale }:
           {index === last && newest && <button type="button" className="colony__sprout" aria-label={sprout.label.replace("{year}", newest.criado.slice(0, 4))} aria-expanded={open} aria-controls="sprout-reading" onClick={grow} style={{ "--above": lot.modules } as CSSProperties}>
             <i style={{ backgroundImage: `url(${sproutArt})` }} />
           </button>}
-          <button type="button" className="colony__year" aria-label={label(lot)} onPointerEnter={() => setActive(lot)} onFocus={() => setActive(lot)} onClick={() => setActive(lot)} onPointerLeave={() => setActive(null)} onBlur={() => setActive(null)}>{String(lot.year).slice(2)}</button>
+          <button type="button" className="colony__year" aria-label={label(lot)} onPointerEnter={() => setActive(lot)} onFocus={() => setActive(lot)} onClick={() => setActive(lot)} onPointerLeave={() => setActive(null)} onBlur={() => setActive(null)}>{lot.year}</button>
         </li>)}
       </ol>
       <span className="colony__ground" aria-hidden="true" />

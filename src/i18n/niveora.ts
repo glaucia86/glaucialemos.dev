@@ -1,3 +1,4 @@
+import { professionalRole, book } from "@/data/profile";
 // About page: Nivéora, the snow world of the auroras.
 import type { Era } from "@/lib/career";
 
@@ -6,7 +7,7 @@ export const BADGES = {
   mvp: { id: "mvp", symbol: "star", href: "https://mvp.microsoft.com/pt-BR/MVP/profile/d3200941-395d-423b-a0ec-eb0577d3bb86" },
   codex: { id: "codex", symbol: "terminal", href: "https://learn.chatgpt.com/community/codex-ambassadors/directory" },
   devin: { id: "devin", symbol: "gear", href: "https://devin.ai/community" },
-  packt: { id: "packt", symbol: "book", href: "https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936" },
+  packt: { id: "packt", symbol: "book", href: book.url },
 } as const;
 export type Badge = (typeof BADGES)[keyof typeof BADGES] & { name: string; note: string; linkLabel: string };
 
@@ -50,7 +51,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
     log: {
       title: "Minha trajetória em números.", intro: "Mais de uma década levando código, comunidade e IA para mais gente: atuação, especialidades, reconhecimentos e alcance.",
       card: "Exploradora", id: "GE-ID · GL-0001 · NIVÉORA · ESTAÇÃO POLAR", imageAlt: "Glaucia Lemos em pixel art, com parca térmica, na neve de Nivéora sob a aurora", sheetLabel: "Ficha da expedição",
-      sheet: [["Cargo", "Principal Software Engineer | AI Engineering"], ["Atuação", "Soluções de IA · Engenharia de software"], ["Especialidade", "IA generativa e agêntica · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Equipamento", "TypeScript · JavaScript · Node.js · Agentes de IA"]],
+      sheet: [["Cargo", professionalRole], ["Atuação", "Soluções de IA · Engenharia de software"], ["Especialidade", "IA generativa e agêntica · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Equipamento", "TypeScript · JavaScript · Node.js · Agentes de IA"]],
       statsLabel: "Registro de campo", stats: ["anos de carreira", "eventos", "países", "devs alcançados", "anos na Microsoft"],
       badgesTitle: "Insígnias de cristal", badgesIntro: "Reconhecimentos reais, lapidados no gelo. Use o botão para virar cada insígnia.", flip: "Virar insígnia",
       back: "Voltar",
@@ -58,7 +59,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
         { ...BADGES.mvp, linkLabel: "Ver perfil MVP", name: "Microsoft MVP", note: "Reconhecimento da Microsoft por contribuição técnica contínua à comunidade." },
         { ...BADGES.codex, linkLabel: "Ver diretório de embaixadores", name: "OpenAI Codex Ambassador", note: "Embaixadora do Codex: agentes de código aplicados ao dia a dia de times reais." },
         { ...BADGES.devin, linkLabel: "Conhecer o programa", name: "Devin Ambassador", note: "Embaixadora do Devin, o engenheiro de software autônomo da Cognition." },
-        { ...BADGES.packt, linkLabel: "Ver livro na Packt", name: "Coautora Packt", note: "Building Agentic AI Apps with Next.js, TypeScript and MCP: coautoria e revisão técnica." },
+        { ...BADGES.packt, linkLabel: "Ver livro na Amazon", name: "Coautora Packt", note: `${book.name} · ${book.publisher} · 2026` },
       ],
       languages: "Idiomas: Português · English · Español",
     },
@@ -90,7 +91,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
     log: {
       title: "My career by the numbers.", intro: "More than a decade bringing code, community and AI to more people: professional focus, specialties, recognitions and reach.",
       card: "Explorer", id: "GE-ID · GL-0001 · NIVÉORA · POLAR STATION", imageAlt: "Glaucia Lemos in pixel art, wearing a thermal parka, in Nivéora's snow under the aurora", sheetLabel: "Expedition record",
-      sheet: [["Role", "Principal Software Engineer | AI Engineering"], ["Focus", "AI solutions · Software engineering"], ["Specialty", "Generative and agentic AI · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Gear", "TypeScript · JavaScript · Node.js · AI agents"]],
+      sheet: [["Role", professionalRole], ["Focus", "AI solutions · Software engineering"], ["Specialty", "Generative and agentic AI · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Gear", "TypeScript · JavaScript · Node.js · AI agents"]],
       statsLabel: "Field log", stats: ["years of career", "events", "countries", "developers reached", "years at Microsoft"],
       badgesTitle: "Crystal badges", badgesIntro: "Real recognitions, cut from the ice. Use the button to flip each badge.", flip: "Flip badge",
       back: "Back",
@@ -98,7 +99,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
         { ...BADGES.mvp, linkLabel: "View MVP profile", name: "Microsoft MVP", note: "Microsoft's recognition for ongoing technical contribution to the community." },
         { ...BADGES.codex, linkLabel: "View ambassador directory", name: "OpenAI Codex Ambassador", note: "Codex ambassador: coding agents applied to the daily work of real teams." },
         { ...BADGES.devin, linkLabel: "Explore the program", name: "Devin Ambassador", note: "Ambassador for Devin, Cognition's autonomous software engineer." },
-        { ...BADGES.packt, linkLabel: "View book on Packt", name: "Packt co-author", note: "Building Agentic AI Apps with Next.js, TypeScript and MCP: co-author and technical reviewer." },
+        { ...BADGES.packt, linkLabel: "View book on Amazon", name: "Packt co-author", note: `${book.name} · ${book.publisher} · 2026` },
       ],
       languages: "Languages: Português · English · Español",
     },
@@ -130,7 +131,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
     log: {
       title: "Mi trayectoria en números.", intro: "Más de una década acercando código, comunidad e IA a más personas: enfoque profesional, especialidades, reconocimientos y alcance.",
       card: "Exploradora", id: "GE-ID · GL-0001 · NIVÉORA · ESTACIÓN POLAR", imageAlt: "Glaucia Lemos en pixel art, con parka térmica, en la nieve de Nivéora bajo la aurora", sheetLabel: "Ficha de la expedición",
-      sheet: [["Cargo", "Principal Software Engineer | AI Engineering"], ["Enfoque", "Soluciones de IA · Ingeniería de software"], ["Especialidad", "IA generativa y agéntica · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Equipo", "TypeScript · JavaScript · Node.js · Agentes de IA"]],
+      sheet: [["Cargo", professionalRole], ["Enfoque", "Soluciones de IA · Ingeniería de software"], ["Especialidad", "IA generativa y agéntica · RAG · Spec-Driven Development · Context Engineering · Harness Engineering"], ["Equipo", "TypeScript · JavaScript · Node.js · Agentes de IA"]],
       statsLabel: "Registro de campo", stats: ["años de carrera", "eventos", "países", "devs alcanzados", "años en Microsoft"],
       badgesTitle: "Insignias de cristal", badgesIntro: "Reconocimientos reales, tallados en el hielo. Usa el botón para girar cada insignia.", flip: "Girar insignia",
       back: "Volver",
@@ -138,7 +139,7 @@ export const niveora: Record<"pt" | "en" | "es", NiveoraCopy> = {
         { ...BADGES.mvp, linkLabel: "Ver perfil MVP", name: "Microsoft MVP", note: "Reconocimiento de Microsoft por su contribución técnica continua a la comunidad." },
         { ...BADGES.codex, linkLabel: "Ver directorio de embajadores", name: "OpenAI Codex Ambassador", note: "Embajadora de Codex: agentes de código aplicados al día a día de equipos reales." },
         { ...BADGES.devin, linkLabel: "Conocer el programa", name: "Devin Ambassador", note: "Embajadora de Devin, el ingeniero de software autónomo de Cognition." },
-        { ...BADGES.packt, linkLabel: "Ver libro en Packt", name: "Coautora en Packt", note: "Building Agentic AI Apps with Next.js, TypeScript and MCP: coautoría y revisión técnica." },
+        { ...BADGES.packt, linkLabel: "Ver libro en Amazon", name: "Coautora en Packt", note: `${book.name} · ${book.publisher} · 2026` },
       ],
       languages: "Idiomas: Português · English · Español",
     },

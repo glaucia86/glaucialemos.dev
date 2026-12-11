@@ -4,7 +4,8 @@ export const contactCopy = {
   pt: {
     rateLimited: 'Recebemos muitas tentativas de envio. Por favor, aguarde um pouco antes de tentar novamente.',
     steps: ['Do que seu time precisa?', 'Quem está chamando?', 'Sua mensagem'], stepOf: 'Etapa {n} de {total}', next: 'Continuar', back: 'Voltar',
-    company: 'Empresa', service: 'Tipo de serviço', choose: 'Selecione um serviço',
+    email: 'E-mail', reply: 'Para receber minha resposta, informe seu e-mail ou seu LinkedIn.',
+    company: 'Empresa (opcional)', service: 'Tipo de serviço', choose: 'Selecione um serviço',
     linkedinUrl: 'URL do seu LinkedIn', consent: 'Concordo com o uso dos meus dados para responder a este contato (LGPD).',
     purpose: 'Seus dados serão usados só para responder ao contato, sem cadastro em listas.',
     linkedin: 'Fale comigo no LinkedIn', consultancy: 'Consultoria', workshop: 'Workshop', mentoring: 'Mentoria', talk: 'Palestra',
@@ -14,6 +15,7 @@ export const contactCopy = {
     noScript: 'A verificação de segurança precisa de JavaScript. Você também pode falar comigo no LinkedIn.',
     invalid: 'Revise os campos indicados antes de enviar.',
     errors: {
+      email: 'Informe um e-mail válido ou o link do seu LinkedIn.',
       name: 'Informe seu nome (até 120 caracteres).', company: 'Informe sua empresa (até 160 caracteres).',
       service: 'Selecione um serviço da lista.', message: 'Escreva sua mensagem (até 5.000 caracteres).',
       linkedin: 'Use uma URL de perfil como https://www.linkedin.com/in/seu-perfil.',
@@ -23,7 +25,8 @@ export const contactCopy = {
   en: {
     rateLimited: 'We have received too many submission attempts. Please wait a while before trying again.',
     steps: ['What does your team need?', 'Who is reaching out?', 'Your message'], stepOf: 'Step {n} of {total}', next: 'Continue', back: 'Back',
-    company: 'Company', service: 'Service type', choose: 'Select a service',
+    email: 'Email', reply: 'Enter your email or LinkedIn profile so I can reply.',
+    company: 'Company (optional)', service: 'Service type', choose: 'Select a service',
     linkedinUrl: 'Your LinkedIn URL', consent: 'I consent to the use of my data to respond to this inquiry (LGPD).',
     purpose: 'Your data will only be used to respond to your inquiry, without subscribing you to any lists.',
     linkedin: 'Contact me on LinkedIn', consultancy: 'Consulting', workshop: 'Workshop', mentoring: 'Mentoring', talk: 'Speaking engagement',
@@ -33,6 +36,7 @@ export const contactCopy = {
     noScript: 'The security check requires JavaScript. You can also contact me on LinkedIn.',
     invalid: 'Review the indicated fields before sending.',
     errors: {
+      email: 'Enter a valid email address or LinkedIn profile.',
       name: 'Enter your name (up to 120 characters).', company: 'Enter your company (up to 160 characters).',
       service: 'Select a service from the list.', message: 'Write your message (up to 5,000 characters).',
       linkedin: 'Use a profile URL such as https://www.linkedin.com/in/your-profile.',
@@ -42,7 +46,8 @@ export const contactCopy = {
   es: {
     rateLimited: 'Hemos recibido demasiados intentos de envío. Espera un poco antes de intentarlo de nuevo.',
     steps: ['¿Qué necesita tu equipo?', '¿Quién nos escribe?', 'Tu mensaje'], stepOf: 'Paso {n} de {total}', next: 'Continuar', back: 'Volver',
-    company: 'Empresa', service: 'Tipo de servicio', choose: 'Selecciona un servicio',
+    email: 'Correo electrónico', reply: 'Indica tu correo o tu perfil de LinkedIn para que pueda responderte.',
+    company: 'Empresa (opcional)', service: 'Tipo de servicio', choose: 'Selecciona un servicio',
     linkedinUrl: 'URL de tu LinkedIn', consent: 'Acepto el uso de mis datos para responder a este contacto (LGPD).',
     purpose: 'Tus datos se usarán solo para responder al contacto, sin suscribirte a listas.',
     linkedin: 'Habla conmigo en LinkedIn', consultancy: 'Consultoría', workshop: 'Taller', mentoring: 'Mentoría', talk: 'Conferencia',
@@ -52,6 +57,7 @@ export const contactCopy = {
     noScript: 'La verificación de seguridad requiere JavaScript. También puedes contactarme en LinkedIn.',
     invalid: 'Revisa los campos indicados antes de enviar.',
     errors: {
+      email: 'Indica un correo válido o tu perfil de LinkedIn.',
       name: 'Indica tu nombre (hasta 120 caracteres).', company: 'Indica tu empresa (hasta 160 caracteres).',
       service: 'Selecciona un servicio de la lista.', message: 'Escribe tu mensaje (hasta 5.000 caracteres).',
       linkedin: 'Usa una URL de perfil como https://www.linkedin.com/in/tu-perfil.',

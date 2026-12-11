@@ -196,7 +196,7 @@ export function OrbitGyroscope({ copy, story, lang }: { copy: AureliaCopy['rings
           </li>)}</ol>
           <p className="gyro__hint" hidden={!ready}>{fine ? story.hud.drag : story.hud.tap}</p>
           <div className="gyro__controls" hidden={!ready}>{rings.map((angle, index) => <button type="button" key={index} data-ring={index} onClick={() => turn(index)}
-            aria-label={`${copy.label.replace('{n}', String(index + 1))}. ${copy.position.replace('{n}', String(angle + 1))}`} aria-pressed={angle === 0}>
+            aria-label={`${copy.label.replace('{n}', String(index + 1).padStart(2, '0'))}. ${copy.position.replace('{n}', String(angle + 1))}`} aria-pressed={angle === 0}>
             <span aria-hidden="true">{String(index + 1).padStart(2, '0')} ↻</span></button>)}</div>
           <p className="gyro__aligned" role="status">{aligned ? copy.aligned : ''}</p>
           <Link className="hero-link" href={`/${lang}/sobre#trajetoria`}>{copy.link} <span aria-hidden="true">↗</span></Link>

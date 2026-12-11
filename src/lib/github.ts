@@ -7,16 +7,18 @@ import type { Contribuicao, GithubStats, Projeto } from "./types";
 const TIMEOUT_MS = 5_000;
 export const REVALIDATE_SECONDS = 86_400; // 24 hours
 export const GITHUB_USER = "glaucia86";
-const REPO_QUERY = encodeURIComponent(`user:${GITHUB_USER} fork:false`);
+const REPO_QUERY = encodeURIComponent(`user:${GITHUB_USER} fork:false is:public`);
 export const TOP_REPOS_URL = `https://api.github.com/search/repositories?q=${REPO_QUERY}&sort=stars&order=desc&per_page=30`;
 export const allReposUrl = (page: number) => `https://api.github.com/search/repositories?q=${REPO_QUERY}&sort=stars&order=desc&per_page=100&page=${page}`;
 export const PROFILE_URL = `https://api.github.com/users/${GITHUB_USER}`;
 export const MERGED_PRS_URL = `https://api.github.com/search/issues?q=${encodeURIComponent(`author:${GITHUB_USER} is:pr is:merged -user:${GITHUB_USER}`)}&per_page=100`;
-const MAX_PAGES = 4;
+const MAX_PAGES = 10;
 
 const searchSchema = z.object({
   total_count: z.number().int().optional(),
+  incomplete_results: z.literal(false).optional(),
   items: z.array(z.object({
+    private: z.literal(false).optional(),
     name: z.string(),
     html_url: z.url(),
     stargazers_count: z.number().int().nonnegative(),
@@ -46,17 +48,17 @@ export function repoPath(url: string) {
 }
 
 // A token only raises GitHub's rate limits; public data works without it.
-function githubFetch(url: string) {
+function githubFetch(url: string, timeoutMs = TIMEOUT_MS) {
   const token = process.env.GITHUB_TOKEN;
   return fetch(url, {
     next: { revalidate: REVALIDATE_SECONDS },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
   });
 }
 
-async function githubJson(url: string) {
-  const response = await githubFetch(url);
+async function githubJson(url: string, timeoutMs?: number) {
+  const response = await githubFetch(url, timeoutMs);
   if (!response.ok) throw new Error(`GitHub ${response.status}`);
   return response.json() as Promise<unknown>;
 }
@@ -79,16 +81,21 @@ export async function getTopRepos(limit: number): Promise<Projeto[]> {
   }
 }
 
-// Every original repository (up to 400), for the archive and the telemetry. `live` is false on fallback.
-export async function getAllRepos(): Promise<{ repos: Projeto[]; live: boolean }> {
+// Every original repository (up to 1000), for the archive and the telemetry. `live` is false on fallback.
+export async function getAllRepos(budgetMs = MAX_PAGES * TIMEOUT_MS): Promise<{ repos: Projeto[]; live: boolean }> {
   try {
     const repos: Projeto[] = [];
+    let expected = 0;
+    const deadline = Date.now() + budgetMs;
     for (let page = 1; page <= MAX_PAGES; page++) {
-      const { items, total_count } = searchSchema.parse(await githubJson(allReposUrl(page)));
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw new Error("archive timeout");
+      const { items, total_count } = searchSchema.parse(await githubJson(allReposUrl(page), Math.min(TIMEOUT_MS, remaining)));
+      expected = Math.min(total_count ?? 0, MAX_PAGES * 100);
       repos.push(...items.map(toProjeto));
       if (items.length < 100 || repos.length >= (total_count ?? 0)) break;
     }
-    if (!repos.length) throw new Error("empty archive");
+    if (!expected || repos.length !== expected || new Set(repos.map(r => r.nome)).size !== expected) throw new Error("incomplete archive");
     return { repos: repos.sort(byStars), live: true };
   } catch {
     return { repos: fallbackRepos(Infinity), live: false };

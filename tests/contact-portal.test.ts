@@ -11,8 +11,8 @@ import { contactCopy } from '@/i18n/contact';
 import { aurelia } from '@/i18n/aurelia';
 import pt from '@/i18n/dictionaries/pt';
 
-const empty: ContactValues = { name: '', company: '', service: '', message: '', linkedin: '', consent: false };
-const filled: ContactValues = { name: 'Ana', company: 'Equipe', service: 'palestras', message: 'Olá', linkedin: 'https://www.linkedin.com/in/ana', consent: true };
+const empty: ContactValues = { name: '', email: '', company: '', service: '', message: '', linkedin: '', consent: false };
+const filled: ContactValues = { name: 'Ana', email: '', company: 'Equipe', service: 'palestras', message: 'Olá', linkedin: 'https://www.linkedin.com/in/ana', consent: true };
 
 describe('formulário em três etapas', () => {
   it('cobre cada campo exatamente uma vez, na ordem necessidade → quem → mensagem', () => {
@@ -24,7 +24,7 @@ describe('formulário em três etapas', () => {
   it.each(['pt', 'en', 'es'] as const)('valida só os campos da etapa com as mensagens do idioma (%s)', lang => {
     const errors = contactCopy[lang].errors;
     expect(validateContactStep(lang, 0, empty)).toEqual({ service: [errors.service] });
-    expect(Object.keys(validateContactStep(lang, 1, empty)).sort()).toEqual(['company', 'linkedin', 'name']);
+    expect(Object.keys(validateContactStep(lang, 1, empty)).sort()).toEqual(['email', 'name']);
     expect(validateContactStep(lang, 1, { ...filled, linkedin: 'https://example.com' })).toEqual({ linkedin: [errors.linkedin] });
     expect(Object.keys(validateContactStep(lang, 2, empty)).sort()).toEqual(['consent', 'message']);
     for (const step of [0, 1, 2]) expect(validateContactStep(lang, step, filled)).toEqual({});

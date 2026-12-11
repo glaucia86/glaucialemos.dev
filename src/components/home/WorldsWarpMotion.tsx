@@ -1,21 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, WIDE_MOTION } from "@/lib/gsap";
 import { useMediaQuery, useMotionEnabled } from "@/lib/use-motion";
 import { play } from "@/lib/sfx";
-import { createHyperspace } from "./hyperspace";
+
 
 // Desktop with motion: pins the stage and lets the scroll fly the camera through the 7 portals (each grows from the
 // vanishing point, passes the camera and fades), with hyperspace streaks speeding up, a white flash at the end and a
 // single pulse on the final proposal button. Anywhere else the static row stays as rendered by the server.
 export function WorldsWarpMotion() {
   const anchor = useRef<HTMLElement>(null);
+  const [engine, setEngine] = useState<typeof import("./hyperspace") | null>(null);
   const motion = useMotionEnabled();
   const overlay = useMediaQuery(WIDE_MOTION);
   useEffect(() => {
     const section = anchor.current?.closest<HTMLElement>(".worlds-warp");
-    if (!section || !motion || !overlay) return;
+    if (!section || !motion || !overlay || engine) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("./hyperspace").then(setEngine).catch(() => { /* Keep the static portals. */ });
+    }, { rootMargin: "1400px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [motion, overlay, engine]);
+  useEffect(() => {
+    const section = anchor.current?.closest<HTMLElement>(".worlds-warp");
+    if (!section || !motion || !overlay || !engine) return;
     const stage = section.querySelector<HTMLElement>(".worlds-warp__stage")!;
     const canvas = section.querySelector<HTMLCanvasElement>(".worlds-warp__sky")!;
     const worlds = [...section.querySelectorAll<HTMLElement>(".worlds-warp__world")];
@@ -23,7 +35,7 @@ export function WorldsWarpMotion() {
     const next = section.querySelector<HTMLElement>(".worlds-warp__next")!;
     const flash = section.querySelector<HTMLElement>(".worlds-warp__flash")!;
     section.dataset.warp = "on";
-    const sky = createHyperspace(canvas, 320);
+    const sky = engine.createHyperspace(canvas, 320);
     let last = -1;
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -55,6 +67,6 @@ export function WorldsWarpMotion() {
     }, section);
     requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { context.revert(); sky.destroy(); delete section.dataset.warp; };
-  }, [motion, overlay]);
+  }, [motion, overlay, engine]);
   return <i ref={anchor} hidden />;
 }
