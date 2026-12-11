@@ -1,0 +1,57 @@
+name: Revisão semanal da Galáxia
+on:
+  schedule:
+    - cron: "23 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-editorial
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Procurar publicações e conferir links
+        run: |
+          node scripts/editorial-review.mjs
+          cat editorial-review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Atualizar cópias de reserva
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for source in github youtube luma; do
+            if ! node "scripts/snapshot-$source.mjs"; then
+              echo "::warning::Confira a fonte $source"
+              echo "- Falha em $source. A cópia anterior foi preservada." | tee -a editorial-review.md >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - name: Validar dados e renderização
+        run: npm test
+      - name: Propor mudanças para revisão
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/galaxia-revisao-semanal
+          add-paths: |
+            src/data/projetos.json
+            src/data/github-stats.json
+            src/data/youtube.json
+            src/data/luma.json
+          title: "Atualizar os dados públicos da Galáxia Encantada"
+          commit-message: "chore: atualizar cópias dos dados públicos"
+          body-path: editorial-review.md
+          draft: true
