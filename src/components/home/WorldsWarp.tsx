@@ -1,3 +1,4 @@
+import { WARP_WORLDS, WORLD_NAMES } from "@/lib/warp-worlds";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { SCENES } from "@/lib/scenes";
@@ -6,19 +7,11 @@ import { WorldsWarpMotion } from "./WorldsWarpMotion";
 // "Salto pelos 7 mundos": just before the final invitation, the scroll becomes a hyperspace trip through the real plate
 // of every world, ending on the proposal button. Static HTML is a row of the 7 worlds (no JS, reduced motion, phones).
 const COPY = {
-  pt: { kicker: "A viagem até aqui", title: "Sete mundos. Uma tripulação.", intro: "Tudo o que você viu nesta galáxia cabe num salto.", next: "Seu time é a próxima parada.", secret: "Uma estrela fora do mapa", names: ["Observatório", "Nivéora", "Marte", "Atlas", "Aurélia", "Lúmina", "???"] },
-  en: { kicker: "The journey so far", title: "Seven worlds. One crew.", intro: "Everything you saw in this galaxy fits in one jump.", next: "Your team is the next stop.", secret: "A star off the map", names: ["Observatory", "Nivéora", "Mars", "Atlas", "Aurélia", "Lúmina", "???"] },
-  es: { kicker: "El viaje hasta aquí", title: "Siete mundos. Una tripulación.", intro: "Todo lo que viste en esta galaxia cabe en un salto.", next: "Tu equipo es la próxima parada.", secret: "Una estrella fuera del mapa", names: ["Observatorio", "Nivéora", "Marte", "Atlas", "Aurélia", "Lúmina", "???"] },
+  pt: { kicker: "A viagem até aqui", title: "Sete mundos. Uma tripulação.", intro: "Tudo o que você viu nesta galáxia cabe num salto.", next: "Seu time é a próxima parada.", secret: "Uma estrela fora do mapa", names: WORLD_NAMES.pt },
+  en: { kicker: "The journey so far", title: "Seven worlds. One crew.", intro: "Everything you saw in this galaxy fits in one jump.", next: "Your team is the next stop.", secret: "A star off the map", names: WORLD_NAMES.en },
+  es: { kicker: "El viaje hasta aquí", title: "Siete mundos. Una tripulación.", intro: "Todo lo que viste en esta galaxia cabe en un salto.", next: "Tu equipo es la próxima parada.", secret: "Una estrella fuera del mapa", names: WORLD_NAMES.es },
 } as const;
-export const WARP_WORLDS = [
-  { scene: "earth-observatory", path: "" },
-  { scene: "niveora", path: "/sobre" },
-  { scene: "mars-lab", path: "/projetos" },
-  { scene: "earth-orbit", path: "/eventos" },
-  { scene: "aurelia", path: "/servicos" },
-  { scene: "lumina", path: "/conteudo" },
-  { scene: "beyond-orbit", path: null },
-] as const;
+export { WARP_WORLDS };
 
 export function WorldsWarp({ lang }: { lang: Locale }) {
   const copy = COPY[lang];

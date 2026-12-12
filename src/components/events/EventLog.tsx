@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { RelatedMaterials } from "./RelatedMaterials";
 import { bringIntoView } from "@/lib/eggs";
 import { play } from "@/lib/sfx";
 import { FORMATS, LANGUAGES, NO_FILTERS, TYPES, filterEvents, isFiltered, parseFilters, serializeFilters, type Filters } from "@/lib/atlas-filters";
@@ -104,6 +105,7 @@ export function EventLog({ events, initial, path, copy, formats, languages, type
             <p className="log__tags"><span className="log__badge" data-format={event.formato}><i aria-hidden="true" />{formats[event.formato]}</span><span>{types[event.tipo]}</span><span>{languages[event.idioma]}</span></p>
             <strong>{event.nome}</strong>
             <span className="log__place">{event.formato === "presencial" ? [event.cidade, event.pais].filter(Boolean).join(", ") : [event.cidade, event.pais].filter(Boolean).join(" · ")}</span>
+            <RelatedMaterials source={event.fonte} locale={locale} />
           </div>
           <a href={event.fonte} target="_blank" rel="noopener noreferrer" aria-label={`${copy.source}: ${event.nome}`}>{copy.source} <span aria-hidden="true">↗</span></a>
         </li>)}</ul>

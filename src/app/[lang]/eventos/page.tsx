@@ -207,7 +207,7 @@ export default async function Events({ params, searchParams }: Props) {
           <Link className="button primary" data-magnetic href={`/${lang}/servicos?assunto=palestra#contato`}>{a.credits.cta}</Link>
           <Link className="hero-link" href={`/${lang}/servicos#contato`}>{a.credits.secondary} <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="orbit-upcoming">
+        <div className="orbit-upcoming" id="agenda">
           <h3>{a.upcoming.title}</h3>
           {upcoming.length ? <ul>{upcoming.map((event) => <li key={event.id} data-format={event.format}>
             <time dateTime={event.start}>{dates.format(new Date(event.start))}</time>

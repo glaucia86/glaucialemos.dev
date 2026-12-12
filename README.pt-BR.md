@@ -189,6 +189,18 @@ A seção **Onde já palestrei** em Serviços abre o Diário de bordo com o filt
 
 A instrumentação emite o evento local `galaxia:metric` para LCP, INP, CLS e cliques de contato, lista de espera, livro e histórico de palestras. O conteúdo se limita a `name` e `value`. Para conferir os sinais, execute `window.addEventListener("galaxia:metric", e => console.log(e.detail))` no console do navegador. Nenhum dado é enviado a serviços de analytics.
 
+### Passaporte da Galáxia
+
+Abra o rádio estelar ou use o rodapé para consultar os carimbos. Faça carinho no Prince, viaje para outro mundo e abra o passaporte de novo. As estrelas no arquivo de Marte e nas estantes de Lúmina guardam favoritos. O sétimo destino só ganha um link após a descoberta original no rádio.
+
+Em **Dados da viagem**, pause os carimbos ou limpe os dados locais. A chave `galaxia-encantada:passport:v1` guarda mundos, a última lembrança do Prince, favoritos, selos das estações e a preferência de pausa. Sem armazenamento, os dados são temporários. O cartão PNG é gerado no navegador com a arte original, as contagens e os selos. A lista de favoritos fica de fora.
+
+- **Novidades** usa o registro mais recente de `artigos.json`, o livro em `src/data/profile.ts` e a agenda do Atlas. As quatro constelações seguem as estações meteorológicas do Brasil, com viradas em março, junho, setembro e dezembro no fuso de São Paulo.
+- **Bastidores** mostra o cenário e as poses do Observatório. As ilustrações vêm de `public/galaxia`.
+- Em `/pt/projetos#laboratorio`, abra os três estudos para simular custos, aprovações simultâneas e revisão de código. Os exemplos rodam no navegador. As ligações de palestras com o material de estudo ficam em `RelatedMaterials.tsx`, por URL de origem.
+
+Para validar, rode `npm test` e, após o build, `npm run test:browser -- passport`.
+
 <a id="accessibility"></a>
 
 ## Feito para quem está nos controles
