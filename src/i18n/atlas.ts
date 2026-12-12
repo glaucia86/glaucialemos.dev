@@ -84,7 +84,7 @@ export const atlas: Record<"pt" | "en" | "es", AtlasCopy> = {
     },
     signals: {
       title: "Sinais e luzes.", intro: "Ano a ano, quantos encontros foram presenciais e quantos chegaram por sinal remoto. Escolha um ano para abri-lo no diário.",
-      timeline: "Linha das órbitas", yearItem: "{year}: {p} presenciais · {r} remotos", filterYear: "Ver {year} no diário", languages: "Por idioma", types: "Por tipo", formats: "Por formato", legend: "Dourado: presencial · ciano: remoto",
+      timeline: "Linha das órbitas", yearItem: "{year} · Total {n} · {p} presenciais · {r} remotos", filterYear: "Ver {year} no diário", languages: "Por idioma", types: "Por tipo", formats: "Por formato", legend: "Dourado: presencial · ciano: remoto",
     },
     credits: {
       title: "A próxima conexão pode ser com a sua comunidade.", body: "Palestras, workshops e participações em eventos, presenciais ou online. Me conte sobre o seu público e a gente desenha o encontro juntos.",
@@ -143,7 +143,7 @@ export const atlas: Record<"pt" | "en" | "es", AtlasCopy> = {
     },
     signals: {
       title: "Signals and lights.", intro: "Year by year, how many gatherings were in person and how many arrived by remote signal. Pick a year to open it in the logbook.",
-      timeline: "Orbit timeline", yearItem: "{year}: {p} in person · {r} remote", filterYear: "See {year} in the logbook", languages: "By language", types: "By type", formats: "By format", legend: "Gold: in person · cyan: remote",
+      timeline: "Orbit timeline", yearItem: "{year} · Total {n} · {p} in person · {r} remote", filterYear: "See {year} in the logbook", languages: "By language", types: "By type", formats: "By format", legend: "Gold: in person · cyan: remote",
     },
     credits: {
       title: "The next connection could be your community.", body: "Talks, workshops and event appearances, in person or online. Tell me about your audience and we will design the gathering together.",
@@ -202,7 +202,7 @@ export const atlas: Record<"pt" | "en" | "es", AtlasCopy> = {
     },
     signals: {
       title: "Señales y luces.", intro: "Año a año, cuántos encuentros fueron presenciales y cuántos llegaron por señal remota. Elige un año para abrirlo en la bitácora.",
-      timeline: "Línea de las órbitas", yearItem: "{year}: {p} presenciales · {r} remotos", filterYear: "Ver {year} en la bitácora", languages: "Por idioma", types: "Por tipo", formats: "Por formato", legend: "Dorado: presencial · cian: remoto",
+      timeline: "Línea de las órbitas", yearItem: "{year} · Total {n} · {p} presenciales · {r} remotos", filterYear: "Ver {year} en la bitácora", languages: "Por idioma", types: "Por tipo", formats: "Por formato", legend: "Dorado: presencial · cian: remoto",
     },
     credits: {
       title: "La próxima conexión puede ser con tu comunidad.", body: "Charlas, talleres y participaciones en eventos, presenciales o en línea. Cuéntame sobre tu público y diseñamos el encuentro juntos.",

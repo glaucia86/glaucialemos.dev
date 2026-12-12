@@ -1,0 +1,43 @@
+/* The log uses the same fixed-width grid and phosphor palette as the chapters. */
+.signal-log, .speaker-links {
+  width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  color: var(--text-inverse);
+  overflow-wrap: anywhere;
+}
+.signal-log { padding-block: clamp(2rem, 6vw, 5rem); }
+.signal-log, .signal-log article { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.signal-log__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+.signal-log__pair > * { border-top: 1px solid var(--border-inverse); padding-top: 1.4rem; }
+.signal-log__pair > *::before { content: ""; display: block; margin-top: calc(-1.4rem - 2px); width: 3rem; height: 3px; background: var(--energy-green); margin-bottom: 1.4rem; }
+.signal-log__pair > :last-child::before { background: var(--color-accent-200); }
+.signal-log .signal-label {
+  font: 400 .85rem/1.45 var(--font-departure), monospace;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--energy-green); margin: 0 0 .8rem;
+}
+.signal-log #livro .signal-label { color: var(--color-accent-200); }
+.signal-log h2 {
+  font: 650 clamp(1.4rem, 2.6vw, 2.1rem)/1.2 var(--font-geist), sans-serif; letter-spacing: -.03em;
+  color: var(--text-inverse); margin: 0 0 1rem; text-wrap: balance;
+}
+.signal-log p { color: var(--text-inverse-muted); font-size: 1.06rem; line-height: 1.6; max-width: 64ch; margin-block: .6rem; }
+.signal-log a, .speaker-links a {
+  display: inline-block; padding-block: .7rem; color: var(--energy-green); text-underline-offset: .3em;
+  font: 500 1rem/1.4 var(--font-mono);
+}
+.signal-log article > a, .signal-log details > a { margin-inline-end: 1.25rem; }
+.signal-log #livro a { color: var(--color-accent-200); }
+:is(.signal-log,.speaker-links) a:not(.button):is(:hover,:focus-visible), .last-page__meta a {
+  text-decoration: underline; text-underline-offset: .25em;
+}
+.signal-log details { border-bottom: 1px solid var(--border-inverse); padding-block: .4rem; }
+.signal-log summary { cursor: pointer; padding-block: .65rem; font-size: 1.1rem; }
+.signal-log summary::marker { color: var(--color-accent-200); }
+.signal-log ol { padding-left: 1.5rem; }
+.signal-log ul { list-style: none; padding: 0; }
+.signal-log li time { display: inline-block; margin-right: 1rem; font: .9rem var(--font-departure), monospace; color: var(--text-inverse-muted); }
+.speaker-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 2.5rem; padding-block: 1.5rem; }
+@media (max-width: 760px) {
+  .signal-log__pair { grid-template-columns: 1fr; }
+  .speaker-links { justify-content: flex-start; }
+}

@@ -1,5 +1,7 @@
 import "../../home.css";
 import "../../marte.css";
+import { LabNotes } from "@/components/Highlights";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +23,6 @@ import { DustPanel } from "@/components/projects/DustPanel";
 import { MarsEggs } from "@/components/projects/MarsEggs";
 import { LostCommit } from "@/components/eggs/ExtraEggs";
 import { languageColor } from "@/components/projects/languages";
-import { repoAnchor } from "@/components/projects/repo-events";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { bootScriptFor, MARTE_BOOT_KEY } from "@/lib/boot";
@@ -37,10 +38,10 @@ import type { Projeto } from "@/lib/types";
 type Props = { params: Promise<{ lang: string }> };
 
 export const revalidate = 86400;
-const ARCHIVE_SIZE = 30;
+
 const GITHUB = `https://github.com/${GITHUB_USER}`;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? getDictionary(lang).projects.metadata : {}; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? pageMetadata(lang, "projetos", getDictionary(lang).projects.metadata) : {}; }
 
 function splitTitle(title: string) {
   const words = title.trim().split(/\s+/);
@@ -59,11 +60,11 @@ export default async function Projects({ params }: Props) {
   const archive = await getAllRepos();
   const [stats, contributions] = await Promise.all([getGithubTelemetry(archive), getContribuicoesComEstrelas()]);
   const format = new Intl.NumberFormat(lang);
-  const repos: ArchiveRepo[] = archive.repos.slice(0, ARCHIVE_SIZE).map((repo) => ({
+  const repos: ArchiveRepo[] = archive.repos.map((repo) => ({
     nome: repo.nome, url: repo.url, estrelas: repo.estrelas, forks: repo.forks, linguagem: repo.linguagem, topicos: repo.topicos,
     atualizado: repo.atualizado, descricao: d.journey.projects[repo.nome] ?? repo.descricao, categorias: categorize(repo),
   }));
-  const [featured, ...rest] = repos;
+  const [featured] = repos;
   const [first, second] = splitTitle(m.hero.title);
   const tag = (index: number): [string, string] => [code(index), m.chapters[index]];
   const ticker = [`${format.format(stats.originals)} ${m.memory.stats.originals}`, `${format.format(stats.stars)} ${m.memory.stats.stars}`, `${format.format(stats.mergedPrs)} ${m.memory.stats.mergedPrs}`, "TYPESCRIPT", "MCP", "RAG", "AZURE", `${format.format(stats.followers)} ${m.memory.stats.followers}`];
@@ -78,7 +79,7 @@ export default async function Projects({ params }: Props) {
     const record = firstCommits[repo.nome];
     return record && <RepoBench record={record} stars={format.format(repo.estrelas)} pushed={repo.atualizado} copy={m.bench} locale={lang} primary={primary} card={repo.nome === CARD_REPO ? career : undefined} />;
   };
-  const benches = Object.fromEntries(rest.filter((repo) => firstCommits[repo.nome]).map((repo) => [repo.nome, bench(repo)]));
+  const benches = Object.fromEntries(repos.slice(1).filter((repo) => firstCommits[repo.nome]).map((repo) => [repo.nome, bench(repo)]));
   type Sprite = { src: string; w: number; h: number; px?: number[] };
   const { actors, props, bench: benchArt } = marsScene.assets as typeof marsScene.assets & { bench: { raw: Sprite; plate: Sprite & { crop: number[] }; "grid-3": Sprite } };
   const shown = (sprite: Sprite) => ({ src: sprite.src, w: sprite.px?.[0] ?? sprite.w, h: sprite.px?.[1] ?? sprite.h });
@@ -132,6 +133,8 @@ export default async function Projects({ params }: Props) {
       </div>
     </div>
 
+    <LabNotes lang={lang} repos={archive.repos} />
+
     {/* Chapter 2 — Lab telemetry */}
     <LabTelemetry stats={stats} copy={m} newest={newestRepo(archive.repos)} sproutArt={marsScene.assets.props.sprout.src} career={career}
       prince={{ stand: shown(actors.prince.stand), sniff: shown(actors.prince.sniff) }} tag={tag(1)}
@@ -145,7 +148,7 @@ export default async function Projects({ params }: Props) {
         <div className="chapter-head">
           <div><ChapterTag code={code(2)} label={m.chapters[2]} /><h2 id="archive-title" data-reveal="lines">{m.archive.title}</h2><p data-reveal="up">{m.archive.intro}</p></div>
         </div>
-        {featured && <article className="invention" id={repoAnchor(featured.nome)} data-bench={firstCommits[featured.nome] ? "true" : undefined} style={{ "--sample": languageColor(featured.linguagem) } as React.CSSProperties}>
+        {featured && <article className="invention" id="featured-project" data-bench={firstCommits[featured.nome] ? "true" : undefined} style={{ "--sample": languageColor(featured.linguagem) } as React.CSSProperties}>
           <p className="invention__label">{m.archive.featured}</p>
           <h3><a href={featured.url} target="_blank" rel="noopener noreferrer">{featured.nome}</a></h3>
           <p>{featured.descricao}</p>
@@ -153,7 +156,7 @@ export default async function Projects({ params }: Props) {
           <a className="button primary" href={featured.url} target="_blank" rel="noopener noreferrer">{m.archive.featuredCta} <span aria-hidden="true">↗</span></a>
           {bench(featured, true)}
         </article>}
-        <RepoArchive repos={rest} copy={m.archive} locale={lang} githubUrl={`${GITHUB}?tab=repositories`} benches={benches}>
+        <RepoArchive repos={repos} copy={m.archive} locale={lang} githubUrl={`${GITHUB}?tab=repositories`} benches={benches}>
           <SiteBench record={firstCommits[SITE_REPO.nome]} copy={m.bench} locale={lang} art={siteArt} box={benchBox} />
         </RepoArchive>
       </div>

@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { commercial, offers, speakingTopics } from '@/i18n/commercial';
-import { serviceHref } from '@/lib/aurelia-controls';
+import { serviceHref, waitlistHref } from '@/lib/aurelia-controls';
 import { PixelGlyph, type GlyphName } from './PixelGlyph';
 import { CardGlow } from './CardGlow';
 
@@ -36,7 +36,10 @@ export function OfferFormats({ lang, tag, className = '' }: { lang: Locale; tag?
           <h3>{item.title}</h3>
           <dl><div><dt>{copy.audience}</dt><dd>{item.audience}</dd></div><div><dt>{copy.focus}</dt><dd>{item.focus}</dd></div></dl>
           <p>{item.description}</p>
-          <Link className="credibility-offer__waitlist" href={`/${lang}/servicos#lista-de-espera`}>{getDictionary(lang).services.waitlist}</Link>
+          {offer.subject !== 'palestra' && <Link className="credibility-offer__waitlist"
+            href={waitlistHref(lang, offer.subject)}>
+            {getDictionary(lang).services.waitlist}
+          </Link>}
           <Link className="credibility-offer__cta" href={serviceHref(lang, offer.subject)}>{item.cta}<span aria-hidden="true">→</span></Link>
         </article>;
       })}</div>

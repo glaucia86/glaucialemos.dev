@@ -26,7 +26,7 @@ export type ProofStar = { key: ProofKey; value: number; href: string; link: 'eve
 /** First year in the career records ("dez 2013 – dez 2014" → 2013). */
 export const careerStart = (periods: readonly string[]) => Math.min(...periods.map(period => Number(period.match(/\d{4}/)?.[0] ?? Infinity)));
 // Aurélia's constellation of proof: every value is computed from the datasets other worlds already show.
-export function proofStars(lang: Locale, year = new Date().getFullYear()): ProofStar[] {
+export function proofStars(lang: Locale, year = new Date().getFullYear(), stars = getGithubStats().stars): ProofStar[] {
   const stats = presenceStats();
   const start = careerStart(getCargos().map(cargo => cargo.periodo));
   if (!Number.isFinite(start)) throw new Error('Aurélia: career records without a start year');
@@ -36,6 +36,6 @@ export function proofStars(lang: Locale, year = new Date().getFullYear()): Proof
     { key: 'countries', value: stats.paisesPresenca, href: `/${lang}/eventos`, link: 'events' },
     { key: 'articles', value: getArtigos().length, href: `/${lang}/conteudo`, link: 'articles' },
     { key: 'years', value: year - start, href: `/${lang}/sobre`, link: 'years' },
-    { key: 'stars', value: getGithubStats().stars, href: `/${lang}/projetos`, link: 'stars' },
+    { key: 'stars', value: stars, href: `/${lang}/projetos`, link: 'stars' },
   ];
 }

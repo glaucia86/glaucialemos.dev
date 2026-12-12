@@ -6,6 +6,7 @@ import { motionAllowed } from "@/lib/use-motion";
 import { play } from "@/lib/sfx";
 import { bringIntoView } from "@/lib/eggs";
 import { CATEGORIES, matchesQuery, sortRepos, type Category, type SortKey } from "@/lib/repos";
+import type { Locale } from "@/i18n/config";
 import type { MarteCopy } from "@/i18n/marte";
 import { languageColor } from "./languages";
 import { FIND_REPO_EVENT, repoAnchor } from "./repo-events";
@@ -15,17 +16,20 @@ export type ArchiveRepo = {
   topicos: string[]; atualizado: string; categorias: Category[];
 };
 
-type Props = { repos: ArchiveRepo[]; copy: MarteCopy["archive"]; locale: string; githubUrl: string; benches: Record<string, ReactNode>; children?: ReactNode };
+type Props = { repos: ArchiveRepo[]; copy: MarteCopy["archive"]; locale: Locale; githubUrl: string; benches: Record<string, ReactNode>; children?: ReactNode };
 
 const SORTS: SortKey[] = ["stars", "recent", "forks"];
 const FOUND_MS = 2600;
+const PAGE_SIZE = 12;
+const moreLabel: Record<Locale, string> = { pt: 'Mostrar mais projetos', en: 'Show more projects', es: 'Mostrar más proyectos' };
 
-// Chapter 3: the archive of inventions. Server-rendered with every repository; filters only hide cards.
+// Filter the complete index, then render one batch at a time.
 // Some workbenches carry a casing (`benches`, rendered on the server) with their real first commit.
 export function RepoArchive({ repos, copy, locale, githubUrl, benches, children }: Props) {
   const [category, setCategory] = useState<Category | "all">("all");
   const [language, setLanguage] = useState("all");
   const [sort, setSort] = useState<SortKey>("stars");
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<string | null>(null);
   const grid = useRef<HTMLOListElement>(null);
@@ -46,7 +50,7 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
   const reorder = (next: SortKey) => {
     if (next === sort) return;
     if (grid.current && motionAllowed()) flip.current = Flip.getState(grid.current.querySelectorAll(".repo-card"));
-    setSort(next); play("switch");
+    setLimit(PAGE_SIZE); setSort(next); play("switch");
   };
   useLayoutEffect(() => {
     const state = flip.current;
@@ -55,13 +59,17 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
     Flip.from(state, { targets: grid.current.querySelectorAll(".repo-card"), duration: .8, ease: "power3.inOut", stagger: .02, absolute: true });
   }, [sort]);
 
+  function reset() { setCategory("all"); setLanguage("all"); setQuery(""); setLimit(PAGE_SIZE); }
   // "See it in the archive": clear the filters, then bring the card into view and light it up.
   useEffect(() => {
     const find = (event: Event) => {
       const name = (event as CustomEvent<string>).detail;
       if (!repos.some((repo) => repo.nome === name)) return;
       event.preventDefault();
-      setCategory("all"); setLanguage("all"); setQuery(""); setFound(name);
+      reset();
+      setSort("stars");
+      setLimit(Math.ceil((repos.findIndex(repo => repo.nome === name) + 1) / PAGE_SIZE) * PAGE_SIZE);
+      setFound(name);
     };
     addEventListener(FIND_REPO_EVENT, find);
     return () => removeEventListener(FIND_REPO_EVENT, find);
@@ -74,9 +82,9 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
     return () => clearTimeout(id);
   }, [found]);
 
-  const reset = () => { setCategory("all"); setLanguage("all"); setQuery(""); };
+
   const filterButton = (pressed: boolean, label: string, onClick: () => void, extra?: React.CSSProperties) =>
-    <button key={label} type="button" aria-pressed={pressed} onClick={onClick} style={extra}>{label}</button>;
+    <button key={label} type="button" aria-pressed={pressed} onClick={() => { setLimit(PAGE_SIZE); onClick(); }} style={extra}>{label}</button>;
 
   return <div className="archive">
     <div className="archive__controls">
@@ -93,7 +101,7 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
       <div className="archive__row">
         <label className="archive__search">
           <span>{copy.search}</span>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.placeholder} autoComplete="off" spellCheck={false} />
+          <input type="search" value={query} onChange={(event) => { setLimit(PAGE_SIZE); setQuery(event.target.value); }} placeholder={copy.placeholder} autoComplete="off" spellCheck={false} />
         </label>
         <div className="archive__filter archive__filter--sort" role="group" aria-label={copy.sortLabel}>
           <span className="archive__label" aria-hidden="true">{copy.sortLabel}</span>
@@ -104,7 +112,7 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
     </div>
 
     <ol className="archive__grid" ref={grid}>
-      {shown.map((repo) => <li key={repo.nome} id={repoAnchor(repo.nome)} className="repo-card" data-repo={repo.nome} data-bench={benches[repo.nome] ? "true" : undefined} data-found={found === repo.nome || undefined} style={{ "--sample": languageColor(repo.linguagem) } as React.CSSProperties}>
+      {shown.slice(0, limit).map((repo) => <li key={repo.nome} id={repoAnchor(repo.nome)} className="repo-card" data-repo={repo.nome} data-bench={benches[repo.nome] ? "true" : undefined} data-found={found === repo.nome || undefined} style={{ "--sample": languageColor(repo.linguagem) } as React.CSSProperties}>
         <article>
           <p className="repo-card__meta"><span className="repo-card__lang"><span className="sample-gem" aria-hidden="true" />{repo.linguagem ?? "—"}</span><span>{repo.categorias.map((item) => copy.categories[item]).join(" · ")}</span></p>
           <h3><a href={repo.url} target="_blank" rel="noopener noreferrer">{repo.nome}<span aria-hidden="true"> ↗</span></a></h3>
@@ -119,6 +127,13 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
         </article>
       </li>)}
     </ol>
+    {shown.length > limit && <p className="archive__more">
+      <button type="button" className="button secondary" onClick={() => {
+        const next = shown[limit];
+        setLimit(limit + PAGE_SIZE);
+        requestAnimationFrame(() => document.getElementById(repoAnchor(next.nome))?.querySelector('a')?.focus());
+      }}>{moreLabel[locale]} · {limit} / {format.format(shown.length)}</button>
+    </p>}
     {!shown.length && <p className="archive__empty">{copy.empty} <button type="button" onClick={reset}>{copy.clear}</button></p>}
     {children}
     <p className="archive__more"><a className="text-link" href={githubUrl} target="_blank" rel="noopener noreferrer">{copy.more} <span aria-hidden="true">↗</span></a></p>

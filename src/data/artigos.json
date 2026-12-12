@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Construindo um MCP Gateway com TypeScript: o primeiro servidor MCP — Parte 2",
+    "url": "https://glaucialemos.hashnode.dev/construindo-um-mcp-gateway-com-typescript-o-primeiro-servidor-mcp-parte-2",
+    "plataforma": "Hashnode",
+    "data": "2026-12-02",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "Construindo um MCP Gateway com TypeScript: arquitetura e preparação do projeto — Parte 1",
+    "url": "https://glaucialemos.hashnode.dev/construindo-um-mcp-gateway-com-typescript-arquitetura-e-prepara-o-do-projeto-parte-1",
+    "plataforma": "Hashnode",
+    "data": "2026-11-23",
+    "idioma": "pt-BR"
+  },
+  {
     "titulo": "From Voice to a Support Board: Building a Triage Application with GPT-Live, the Decisions API, and TypeScript",
     "url": "https://glaucialemos.hashnode.dev/from-voice-to-a-support-board-building-a-triage-application-with-gpt-live-the-decisions-api-and-typescript",
     "plataforma": "Hashnode",
@@ -14,10 +28,66 @@
     "idioma": "pt-BR"
   },
   {
+    "titulo": "OpenAI na Quinzena #09: Codex no Linux, Agent Plugins, GitLab, Ultrafast, Daybreak Cyber e mais",
+    "url": "https://pt.linkedin.com/pulse/openai-na-quinzena-09-codex-linux-agent-plugins-gitlab-glaucia-lemos-1i7nf",
+    "plataforma": "LinkedIn",
+    "data": "2026-08-24",
+    "idioma": "pt-BR"
+  },
+  {
     "titulo": "OpenAI na Quinzena #08: Presence, Health no ChatGPT, Codex por voz, GPT-5.6 mais barato e mais",
     "url": "https://www.linkedin.com/posts/glaucialemos_openai-na-quinzena-08-presence-health-activity-7492751698310942720-9tNp",
     "plataforma": "LinkedIn",
     "data": "2026-08-11",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "Newsletter Quinzenal #07: GPT‑5.6, ChatGPT Work, GPT‑Live, Codex no desktop, GPT‑Red e mais",
+    "url": "https://pt.linkedin.com/pulse/newsletter-quinzenal-07-gpt56-chatgpt-work-gptlive-codex-lemos-tm78f",
+    "plataforma": "LinkedIn",
+    "data": "2026-08-01",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "OpenAI na Semana #06: GPT‑5.6 Sol, Codex Remote GA, Daybreak, Patch the Planet e mais",
+    "url": "https://pt.linkedin.com/pulse/openai-na-semana-06-gpt56-sol-codex-remote-ga-daybreak-glaucia-lemos-cekcf",
+    "plataforma": "LinkedIn",
+    "data": "2026-07-09",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "OpenAI na Semana #05: Codex na AWS, plugins por função, Ona, GPT‑Rosalind e mais",
+    "url": "https://pt.linkedin.com/pulse/openai-na-semana-05-codex-aws-plugins-por-fun%C3%A7%C3%A3o-ona-e-glaucia-lemos-c8uzf",
+    "plataforma": "LinkedIn",
+    "data": "2026-06-17",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "OpenAI na Semana #04: Tax AI com Codex, Computer Use no Windows, MCP privado, Rosalind Biodefense e mais!",
+    "url": "https://pt.linkedin.com/pulse/openai-na-semana-04-tax-ai-com-codex-computer-use-windows-lemos-odmbf",
+    "plataforma": "LinkedIn",
+    "data": "2026-06-09",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "OpenAI na Semana #03: Appshots no Codex, Goal Mode, Dell, Gartner e mais!",
+    "url": "https://pt.linkedin.com/pulse/openai-na-semana-03-appshots-codex-goal-mode-dell-gartner-lemos-sytxf",
+    "plataforma": "LinkedIn",
+    "data": "2026-05-31",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "O que a OpenAI lançou na última semana: Codex, Realtime API, GPT-5.5 Instant e mais",
+    "url": "https://pt.linkedin.com/pulse/o-que-openai-lan%C3%A7ou-na-%C3%BAltima-semana-codex-realtime-api-glaucia-lemos-vklcf",
+    "plataforma": "LinkedIn",
+    "data": "2026-05-14",
+    "idioma": "pt-BR"
+  },
+  {
+    "titulo": "O Mercado de Tecnologia em Inflexão: IA, Infraestrutura e o Futuro dos Engenheiros de Software",
+    "url": "https://pt.linkedin.com/pulse/o-mercado-de-tecnologia-em-inflex%C3%A3o-ia-infraestrutura-glaucia-lemos-dq0if",
+    "plataforma": "LinkedIn",
+    "data": "2026-05-01",
     "idioma": "pt-BR"
   },
   {

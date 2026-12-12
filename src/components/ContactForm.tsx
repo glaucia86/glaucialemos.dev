@@ -26,7 +26,7 @@ function ContactFields({ copy, lang, enabled, siteKey, subject }: {
     : subject === 'workshop' ? copy.workshopMessage : subject === 'mentoria' ? copy.mentoringMessage
       : subject === 'consultoria' ? c.consultancyMessage : '';
   const [values, setValues] = useState<ContactValues>(() => state && 'values' in state && state.values ? state.values : {
-    name: '', company: '', service: contactServiceId(subject), message: initialMessage, linkedin: '', consent: false,
+    name: '', email: '', company: '', service: contactServiceId(subject), message: initialMessage, linkedin: '', consent: false,
   });
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
   const [captchaError, setCaptchaError] = useState(false);
@@ -52,7 +52,7 @@ function ContactFields({ copy, lang, enabled, siteKey, subject }: {
   useEffect(() => {
     if (!state) return;
     setClientErrors(null); setCaptchaError(false);
-    if (state.status === 'ok') { setValues({ name: '', company: '', service: '', message: '', linkedin: '', consent: false }); setStep(0); }
+    if (state.status === 'ok') { setValues({ name: '', email: '', company: '', service: '', message: '', linkedin: '', consent: false }); setStep(0); }
     else if (state.values) setValues(state.values);
     if (state.status === 'invalid') reject(state.errors);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,9 +89,9 @@ function ContactFields({ copy, lang, enabled, siteKey, subject }: {
     if (!data.get('cf-turnstile-response')) { event.preventDefault(); setCaptchaError(true); setFlaw(value => value + 1); }
   }
   const attributes = (field: ContactField) => ({
-    id: `contact-${field}`, name: field, required: true, disabled: unavailable || pending,
+    id: `contact-${field}`, name: field, required: !['company', 'linkedin', 'email'].includes(field), disabled: unavailable || pending,
     'aria-invalid': errors[field]?.length ? true as const : undefined,
-    'aria-describedby': [field === 'consent' ? 'contact-purpose' : '', errors[field]?.length ? `contact-${field}-error` : ''].filter(Boolean).join(' ') || undefined,
+    'aria-describedby': [field === 'consent' ? 'contact-purpose' : field === 'email' || field === 'linkedin' ? 'contact-reply' : '', errors[field]?.length ? `contact-${field}-error` : ''].filter(Boolean).join(' ') || undefined,
   });
   const error = (field: ContactField) => errors[field]?.length ? <span className="contact-error" id={`contact-${field}-error`}>{errors[field]![0]}</span> : null;
   const update = (field: Exclude<ContactField, 'consent'>, value: string) => setValues(previous => ({ ...previous, [field]: value }));
@@ -122,8 +122,10 @@ function ContactFields({ copy, lang, enabled, siteKey, subject }: {
       <fieldset className="contact-step" data-step="1" hidden={stepped && step !== 1}>
         {legend(1)}
         <label htmlFor="contact-name">{copy.name}<input {...attributes('name')} autoComplete="name" maxLength={120} value={values.name} onChange={e => update('name', e.target.value)} />{error('name')}</label>
-        <label htmlFor="contact-company">{c.company}<input {...attributes('company')} autoComplete="organization" maxLength={160} value={values.company} onChange={e => update('company', e.target.value)} />{error('company')}</label>
+        <p id="contact-reply">{c.reply}</p>
+        <label htmlFor="contact-email">{c.email}<input {...attributes('email')} type="email" autoComplete="email" maxLength={254} value={values.email} onChange={e => update('email', e.target.value)} />{error('email')}</label>
         <label htmlFor="contact-linkedin">{c.linkedinUrl}<input {...attributes('linkedin')} type="url" autoComplete="url" maxLength={300} value={values.linkedin} onChange={e => update('linkedin', e.target.value)} />{error('linkedin')}</label>
+        <label htmlFor="contact-company">{c.company}<input {...attributes('company')} autoComplete="organization" maxLength={160} value={values.company} onChange={e => update('company', e.target.value)} />{error('company')}</label>
         {nav(1)}
       </fieldset>
       <fieldset className="contact-step" data-step="2" hidden={stepped && step !== 2}>

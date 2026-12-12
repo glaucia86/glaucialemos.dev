@@ -31,7 +31,7 @@ function Excerpt({ grounded }: { grounded: boolean }) {
     <>{'  input: question, context: '}<K>await</K>{' retriever.invoke(question),'}</>,
     <>{'}, { configurable: { sessionId } });'}</>,
   ];
-  return <pre><code>{lines.map((line, index) => <span key={index}><span className="code-line" aria-hidden="true">{index + 1}</span>{line}{index === lines.length - 1 ? <span className="terminal-caret" aria-hidden="true" /> : '\n'}</span>)}</code></pre>;
+  return <pre tabIndex={0}><code>{lines.map((line, index) => <span key={index}><span className="code-line" aria-hidden="true">{index + 1}</span>{line}{index === lines.length - 1 ? <span className="terminal-caret" aria-hidden="true" /> : '\n'}</span>)}</code></pre>;
 }
 
 export function RagDemo({ copy, terminal }: { copy: JourneyCopy['demo']; terminal: HolonetCopy['holocron'] }) {

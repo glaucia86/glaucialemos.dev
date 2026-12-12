@@ -174,6 +174,21 @@ As integrações de rede revalidam os dados a cada 24 horas. O endpoint do Luma 
 
 **O mapa representa a presença com precisão:** eventos remotos são sinais, nunca marcadores de cidades visitadas. Países com participação presencial são contados separadamente dos representados remotamente. Eventos usa filtros GET que também funcionam sem JavaScript; a versão aprimorada atualiza os resultados na própria página.
 
+### Revisão semanal do site
+
+O fluxo [Revisão semanal da Galáxia](.github/workflows/editorial.yml) roda às segundas às 12h23 UTC (9h23 em Brasília) e também pode ser iniciado em **Actions → Run workflow** na `main`.
+
+1. Abra o resumo da execução. Ele compara Hashnode, DEV e Luma com os registros locais e sinaliza links que retornaram 404 ou 410 em uma segunda consulta. Bloqueios, falhas de rede e redirecionamentos ficam como inconclusivos.
+2. Quando os dados mudarem, revise o PR em rascunho da branch `chore/galaxia-revisao-semanal`. O fluxo atualiza as reservas de GitHub, Luma e YouTube e executa os testes. Para abrir o PR, o repositório precisa permitir que o GitHub Actions crie pull requests. A publicação continua dependendo da revisão e do merge.
+3. Para incorporar sugestões, confirme autoria, idioma, fonte e data em `src/data/artigos.json`. Inclua apenas participações realizadas em `src/data/eventos.json`. Atualize as séries em `src/lib/lumina-records.ts` e os destaques em `src/components/Highlights.tsx`. Revise cargos em `src/data/experiencia.json`, o livro em `src/data/profile.ts` e as três biografias em `src/i18n/speaker.ts`.
+4. As recomendações apontam para o LinkedIn. Para publicar uma citação no site, confirme a autorização e revise `src/data/depoimentos.json`.
+
+Para gerar apenas o relatório local, rode `node scripts/editorial-review.mjs` com Node 24. A opção `--feeds-only` pula a checagem de links. O relatório `editorial-review.md` fica fora do Git.
+
+A seção **Onde já palestrei** em Serviços abre o Diário de bordo com o filtro de palestras. Bio e fotos ficam no próprio Diário, em **Para quem organiza eventos**. O endereço antigo `/pt/speaker-kit` e as versões em inglês e espanhol redirecionam para esse histórico.
+
+A instrumentação emite o evento local `galaxia:metric` para LCP, INP, CLS e cliques de contato, lista de espera, livro e histórico de palestras. O conteúdo se limita a `name` e `value`. Para conferir os sinais, execute `window.addEventListener("galaxia:metric", e => console.log(e.detail))` no console do navegador. Nenhum dado é enviado a serviços de analytics.
+
 <a id="accessibility"></a>
 
 ## Feito para quem está nos controles

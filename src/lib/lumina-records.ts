@@ -82,6 +82,10 @@ export const TRANSLATIONS = [
 
 // series-constellation: parts in reading order.
 export const SERIES = {
+  "mcp-gateway": [
+    "https://glaucialemos.hashnode.dev/construindo-um-mcp-gateway-com-typescript-arquitetura-e-prepara-o-do-projeto-parte-1",
+    "https://glaucialemos.hashnode.dev/construindo-um-mcp-gateway-com-typescript-o-primeiro-servidor-mcp-parte-2",
+  ],
   "typescript-zero-to-hero": [
     "https://dev.to/glaucia86/lancamento-modulo-01-typescript-zero-to-hero-40n4",
     "https://dev.to/glaucia86/modulo-02-videos-07-a-12-typescript-zero-to-hero-44oa",

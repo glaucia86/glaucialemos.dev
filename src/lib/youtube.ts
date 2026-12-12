@@ -30,7 +30,7 @@ const tagged = (video: FeedVideo) => /#(youtube)?shorts?\b/i.test(`${video.title
 // the #shorts hashtag decides.
 export async function isShort(video: FeedVideo, request: typeof fetch = fetch) {
   try {
-    const response = await request(`https://www.youtube.com/shorts/${video.id}`, { method: "HEAD", redirect: "manual", next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
+    const response = await request(`https://www.youtube.com/shorts/${video.id}`, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(3000), next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
     if (response.status === 200) return true;
     if (response.status >= 300 && response.status < 400) return false;
   } catch { /* Fall back to the hashtag. */ }
@@ -45,7 +45,7 @@ export const savedVideo = () => toLatest(videoSchema.omit({ description: true })
 // The latest long upload (Shorts skipped); the saved snapshot when the feed is unreachable or only has Shorts.
 export async function getLatestVideo(request: typeof fetch = fetch): Promise<LatestVideo> {
   try {
-    const response = await request(FEED_URL, { next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
+    const response = await request(FEED_URL, { signal: AbortSignal.timeout(5000), next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
     if (!response.ok) return savedVideo();
     for (const video of parseFeed(await response.text()).slice(0, MAX_CHECKS)) if (!(await isShort(video, request))) return toLatest(video, true);
   } catch { /* Offline: the saved snapshot below. */ }

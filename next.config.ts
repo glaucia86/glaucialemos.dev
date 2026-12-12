@@ -3,6 +3,13 @@ import { buildCsp } from "./src/lib/csp";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{
+      source: '/:lang(pt|en|es)/speaker-kit',
+      destination: '/:lang/eventos?tipo=palestra#diario',
+      permanent: true,
+    }];
+  },
   async headers() {
     return [{
       source: '/:path*',

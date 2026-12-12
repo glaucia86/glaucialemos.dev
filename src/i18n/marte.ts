@@ -67,7 +67,7 @@ export const marte: Record<"pt" | "en" | "es", MarteCopy> = {
     hero: {
       title: "Invenções que ensinam construindo.",
       intro: "Mais de uma década de código aberto num laboratório a céu aberto: cursos, workshops, agentes de IA e servidores MCP que ensinam construindo.",
-      extra: "As estrelas e os números vêm direto do GitHub e são atualizados todo mês. Quando o sinal cai, o laboratório usa a última leitura salva.",
+      extra: "As estrelas e os números vêm direto do GitHub e podem ser atualizados a cada 24 horas. Quando o sinal cai, o laboratório usa a última leitura salva.",
       caption: "Laboratório a céu aberto", scroll: "Role para a telemetria", jump: "Sinal adquirido",
       readouts: ["repositórios originais", "estrelas", "PRs mergeados fora da minha conta"],
     },
@@ -141,7 +141,7 @@ export const marte: Record<"pt" | "en" | "es", MarteCopy> = {
     hero: {
       title: "Inventions that teach by building.",
       intro: "More than a decade of open source in an open-air lab: courses, workshops, AI agents and MCP servers that teach by building.",
-      extra: "Stars and numbers come straight from GitHub and refresh every month. When the signal drops, the lab uses the last saved reading.",
+      extra: "Stars and numbers come straight from GitHub and can refresh every 24 hours. When the signal drops, the lab uses the last saved reading.",
       caption: "Open-air lab", scroll: "Scroll to the telemetry", jump: "Signal acquired",
       readouts: ["original repositories", "stars", "merged PRs outside my account"],
     },
@@ -215,7 +215,7 @@ export const marte: Record<"pt" | "en" | "es", MarteCopy> = {
     hero: {
       title: "Inventos que enseñan construyendo.",
       intro: "Más de una década de código abierto en un laboratorio al aire libre: cursos, talleres, agentes de IA y servidores MCP que enseñan construyendo.",
-      extra: "Las estrellas y los números vienen directo de GitHub y se actualizan cada mes. Cuando cae la señal, el laboratorio usa la última lectura guardada.",
+      extra: "Las estrellas y los números vienen directo de GitHub y pueden actualizarse cada 24 horas. Cuando cae la señal, el laboratorio usa la última lectura guardada.",
       caption: "Laboratorio al aire libre", scroll: "Desplázate a la telemetría", jump: "Señal adquirida",
       readouts: ["repositorios originales", "estrellas", "PRs fusionados fuera de mi cuenta"],
     },

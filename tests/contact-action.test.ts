@@ -66,6 +66,17 @@ describe('Server Action de contato', () => {
     fetchMock.mockImplementationOnce(failure);
     expect((await submitContact(null, form())).status).toBe('captcha'); expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it('aceita o e-mail como único canal, sem usar a entrada como cabeçalho', async () => {
+    fetchMock.mockResolvedValueOnce(response({ success: true, hostname: 'glaucialemos.dev', action: 'contact' })).mockResolvedValueOnce(response({ id: 'email-2' }));
+    const data = form();
+    data.delete('company');
+    data.delete('linkedin');
+    data.set('email', 'ana@example.org');
+    expect(await submitContact(null, data)).toEqual({ status: 'ok' });
+    const body = JSON.parse(fetchMock.mock.calls[1][1].body);
+    expect(body.text).toContain('E-mail: ana@example.org');
+    expect(body).not.toHaveProperty('reply_to');
+  });
   it('envia pelo Resend só os campos validados, em texto, sem devolver as chaves', async () => {
     fetchMock.mockResolvedValueOnce(response({ success: true, hostname: 'glaucialemos.dev', action: 'contact' })).mockResolvedValueOnce(response({ id: 'email-1' }));
     const data = form(); data.set('access_key', 'attacker'); data.set('subject', 'attacker'); data.set('to', 'attacker@example.com');

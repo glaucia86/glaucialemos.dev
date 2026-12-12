@@ -16,13 +16,18 @@ const map = (entry) => {
   };
 };
 const read = async (period) => {
-  const response = await fetch(url(period), { headers: { accept: "application/json", "user-agent": "Mozilla/5.0" } });
+  const response = await fetch(url(period), { signal: AbortSignal.timeout(15000), headers: { accept: "application/json", "user-agent": "Mozilla/5.0" } });
   if (!response.ok) throw new Error(`Luma ${period}: HTTP ${response.status}`);
-  return ((await response.json()).entries ?? []).map(map);
+  const { entries } = await response.json();
+  if (!Array.isArray(entries)) throw new Error("Missing entries");
+  return entries.map(map);
 };
 
 const [future, past] = await Promise.all([read("future"), read("past")]);
-fs.writeFileSync("src/data/luma.json", `${JSON.stringify({ saved: new Date().toISOString(), future, past }, null, 2)}\n`);
+const previous = JSON.parse(fs.readFileSync("src/data/luma.json", "utf8"));
+if (!past.length && previous.past.length) throw new Error("Empty history");
+if (JSON.stringify([future, past]) !== JSON.stringify([previous.future, previous.past]))
+  fs.writeFileSync("src/data/luma.json", `${JSON.stringify({ saved: new Date().toISOString(), future, past }, null, 2)}\n`);
 console.log(`saved: ${future.length} upcoming, ${past.length} past`);
 
 // One event, two Luma pages (the in-person page is the source in eventos.json; keep in sync with LUMA_SAME_EVENT in src/lib/luma.ts).

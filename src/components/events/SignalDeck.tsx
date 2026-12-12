@@ -30,7 +30,10 @@ export function SignalDeck({ years, path, copy, formats, languages, types, byLan
       <figcaption><span>{copy.timeline}</span><small>{copy.legend}</small></figcaption>
       <ol style={{ "--years": years.length } as CSSProperties}>
         {years.map(({ year, presencial, remoto }, index) => <li key={year} style={{ "--i": index } as CSSProperties}>
-          <a href={`${path}?ano=${year}#${LOG_ID}`} data-log-year={year} aria-label={`${copy.yearItem.replace("{year}", String(year)).replace("{p}", String(presencial)).replace("{r}", String(remoto))}. ${copy.filterYear.replace("{year}", String(year))}`}>
+          <a href={`${path}?ano=${year}#${LOG_ID}`} data-log-year={year}>
+            <span className="sr-only">
+              {copy.yearItem.replace("{year}", String(year)).replace("{n}", String(presencial + remoto)).replace("{p}", String(presencial)).replace("{r}", String(remoto))}. {copy.filterYear.replace("{year}", String(year))}
+            </span>
             <span className="signal-timeline__count" aria-hidden="true">{presencial + remoto}</span>
             <span className="signal-timeline__bar" aria-hidden="true">
               <i className="signal-timeline__remote" style={{ "--h": remoto / top } as CSSProperties} />

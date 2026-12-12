@@ -1,6 +1,8 @@
 import "../../home.css";
 import "../../niveora.css";
 import "../../career-map.css";
+import { SpeakerLinks } from "@/components/Highlights";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,7 +42,7 @@ type Props = { params: Promise<{ lang: string }> };
 
 export const revalidate = 2592000;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? getDictionary(lang).about.metadata : {}; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { lang } = await params; return isLocale(lang) ? pageMetadata(lang, "sobre", getDictionary(lang).about.metadata) : {}; }
 
 function splitTitle(title: string) {
   const words = title.trim().split(/\s+/);
@@ -135,6 +137,8 @@ export default async function About({ params }: Props) {
     <BorderlessAurora locale={lang} records={auroraRecords} />
 
     {/* Chapter 4 — Expedition call */}
+    <SpeakerLinks lang={lang} />
+
     <section className="chapter chapter--credits chapter--expedition" aria-labelledby="expedition-title">
       <div className="credits-sky expedition-sky" aria-hidden="true">
         <span className="expedition-ship" style={{ backgroundImage: `url(${observatory.assets.props["spacecraft-far"].src})` }}><span className="expedition-ship__engine" /></span>

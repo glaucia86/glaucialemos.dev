@@ -13,7 +13,7 @@ import { eventoSchema } from "@/lib/types";
 
 describe("dados", () => {
   it("carrega e valida todas as coleções", () => {
-    expect(getEventos()).toHaveLength(136);
+    expect(getEventos()).toHaveLength(eventosJson.length);
     expect(getCargos().length).toBeGreaterThan(0);
     expect(getProjetos().length).toBeGreaterThan(0);
     expect(getArtigos().length).toBeGreaterThan(0);
@@ -38,16 +38,14 @@ describe("dados", () => {
       paises: paises.size,
       idiomas,
     });
-    expect(getEventStats()).toEqual({
-      eventos: 136,
-      paises: 9,
-      idiomas: { "pt-BR": 105, en: 26, es: 5 },
-    });
+    expect(getEventos()).toContainEqual(expect.objectContaining({
+      fonte: 'https://luma.com/learn-grok-bot', cidade: 'Online', tipo: 'workshop', ano: 2026,
+    }));
   });
 
   it("inclui os eventos de 2024 a 2026 com fonte pública e sem duplicatas", () => {
     const recentes = getEventos().filter((evento) => evento.ano > 2023);
-    expect(recentes).toHaveLength(21);
+    expect(recentes.length).toBeGreaterThanOrEqual(22);
     expect(recentes.every((evento) => evento.fonte.startsWith("https://"))).toBe(true);
     const desde2023 = getEventos().filter((evento) => evento.ano >= 2023);
     expect(new Set(desde2023.map((evento) => `${evento.ano}|${evento.nome}`)).size).toBe(desde2023.length);

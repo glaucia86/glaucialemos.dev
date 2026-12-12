@@ -27,6 +27,12 @@ html body .site-header :is(button, select, a):focus-visible { outline: 3px solid
   html body .nav-preferences .motion-toggle { display: inline-flex; align-items: center; }
 }
 
+@media (width < 360px) {
+  html body .site-header { padding-inline: .4rem; gap: .25rem; }
+  html body .site-header .header-tools { gap: .25rem; }
+  html body .site-header select { padding-inline: .2rem; }
+}
+
 /* Intrinsic content sizes must not force grid/flex tracks beyond their parent. */
 main :is(article, section, form, fieldset, li, label),
 :is(.actions, .header-tools, .nav-preferences) > *,

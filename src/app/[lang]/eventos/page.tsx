@@ -1,5 +1,8 @@
 import "../../home.css";
 import "../../atlas.css";
+import "../../organizer.css";
+import { OrganizerMaterials } from "@/components/events/OrganizerMaterials";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +35,7 @@ type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<s
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? getDictionary(lang).events.metadata : {};
+  return isLocale(lang) ? pageMetadata(lang, "eventos", getDictionary(lang).events.metadata) : {};
 }
 
 function splitTitle(title: string) {
@@ -168,6 +171,7 @@ export default async function Events({ params, searchParams }: Props) {
           <h2 id="log-title" data-reveal="lines">{a.log.title}</h2>
           <p data-reveal="up">{a.log.intro}</p>
         </div></div>
+        <OrganizerMaterials lang={lang} />
         <EventLog events={logEvents} initial={filters} path={path} copy={a.log} formats={a.formats} languages={a.languages} types={d.events.types} locale={locale} />
         <p className="log__note">{d.events.note}</p>
       </div>

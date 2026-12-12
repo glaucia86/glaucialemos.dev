@@ -69,7 +69,7 @@ export const lumina: Record<"pt" | "en" | "es", LuminaCopy> = {
       title: "Coleções.", intro: "Séries que se leem em ordem. Acenda os cristais do primeiro ao último para ver a constelação inteira.",
       parts: "{n} partes", node: "Acender o cristal {n} de {total}: {title}", wrong: "Esse cristal vem depois. Comece pelo primeiro aceso.",
       complete: "Constelação completa: {n} partes, de {first} a {last}.",
-      names: { "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "Guia prático: Azure OpenAI com JavaScript e TypeScript", "vue-calculator": "Calculadora em Vue.js", "star-wars-crawler": "Star Wars Crawler com Azure Static Web Apps" },
+      names: { "mcp-gateway": "MCP Gateway · TypeScript", "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "Guia prático: Azure OpenAI com JavaScript e TypeScript", "vue-calculator": "Calculadora em Vue.js", "star-wars-crawler": "Star Wars Crawler com Azure Static Web Apps" },
     },
     dusk: {
       label: "Luz da biblioteca", day: "Dia", dusk: "Entardecer", title: "Coleção do entardecer", body: "Quando a luz baixa, acendem os textos mais pessoais: histórias de carreira e conselhos para quem está começando.",
@@ -125,7 +125,7 @@ export const lumina: Record<"pt" | "en" | "es", LuminaCopy> = {
       title: "Collections.", intro: "Series meant to be read in order. Light the crystals from first to last to see the whole constellation.",
       parts: "{n} parts", node: "Light crystal {n} of {total}: {title}", wrong: "That crystal comes later. Start from the first unlit one.",
       complete: "Constellation complete: {n} parts, from {first} to {last}.",
-      names: { "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "A practical guide: Azure OpenAI with JavaScript and TypeScript", "vue-calculator": "A calculator in Vue.js", "star-wars-crawler": "Star Wars Crawler with Azure Static Web Apps" },
+      names: { "mcp-gateway": "MCP Gateway · TypeScript", "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "A practical guide: Azure OpenAI with JavaScript and TypeScript", "vue-calculator": "A calculator in Vue.js", "star-wars-crawler": "Star Wars Crawler with Azure Static Web Apps" },
     },
     dusk: {
       label: "Library light", day: "Day", dusk: "Dusk", title: "The dusk collection", body: "When the light goes down, the most personal texts light up: career stories and advice for people starting out.",
@@ -181,7 +181,7 @@ export const lumina: Record<"pt" | "en" | "es", LuminaCopy> = {
       title: "Colecciones.", intro: "Series que se leen en orden. Enciende los cristales del primero al último para ver la constelación completa.",
       parts: "{n} partes", node: "Encender el cristal {n} de {total}: {title}", wrong: "Ese cristal viene después. Empieza por el primero sin encender.",
       complete: "Constelación completa: {n} partes, de {first} a {last}.",
-      names: { "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "Guía práctica: Azure OpenAI con JavaScript y TypeScript", "vue-calculator": "Calculadora en Vue.js", "star-wars-crawler": "Star Wars Crawler con Azure Static Web Apps" },
+      names: { "mcp-gateway": "MCP Gateway · TypeScript", "typescript-zero-to-hero": "TypeScript Zero to Hero", "azure-openai-guide": "Guía práctica: Azure OpenAI con JavaScript y TypeScript", "vue-calculator": "Calculadora en Vue.js", "star-wars-crawler": "Star Wars Crawler con Azure Static Web Apps" },
     },
     dusk: {
       label: "Luz de la biblioteca", day: "Día", dusk: "Atardecer", title: "Colección del atardecer", body: "Cuando baja la luz, se encienden los textos más personales: historias de carrera y consejos para quien empieza.",

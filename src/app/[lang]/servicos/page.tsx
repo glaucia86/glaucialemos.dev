@@ -3,6 +3,8 @@ import '../../aurelia.css';
 import '../../aurelia-story.css';
 import '../../beyond-orbit.css';
 import '../../credibility.css';
+import { SpeakerLinks } from "@/components/Highlights";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -25,6 +27,8 @@ import { ProposalHarvest } from '@/components/eggs/ExtraEggs';
 import { ServiceGarden } from '@/components/services/ServiceGarden';
 import { PlanetEclipse } from '@/components/services/PlanetEclipse';
 import { CollaborationBeacon } from '@/components/services/CollaborationBeacon';
+import { getAllRepos } from '@/lib/github';
+import { totals } from '@/lib/repos';
 import { gardenRecords, proofStars } from '@/lib/aurelia-records';
 import { OrbitGyroscope } from '@/components/services/OrbitGyroscope';
 import { ProofConstellation } from '@/components/services/ProofConstellation';
@@ -46,7 +50,7 @@ import { Testimonials as TestimonialSubmission } from '@/components/credibility/
 import { commercial } from '@/i18n/commercial';
 
 type Props={params:Promise<{lang:string}>;searchParams:Promise<{assunto?:string|string[];interesse?:string|string[]}>};
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {lang}=await params;return isLocale(lang)?getDictionary(lang).services.metadata:{};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {lang}=await params;return isLocale(lang)?pageMetadata(lang, "servicos", getDictionary(lang).services.metadata):{};}
 const code=(index:number)=>`◆ ${String(index+1).padStart(2,'0')}`;
 export default async function Services({params,searchParams}:Props){
   const {lang}=await params;if(!isLocale(lang))notFound();
@@ -58,6 +62,8 @@ export default async function Services({params,searchParams}:Props){
   const labels=[a.chapters[0],a.chapters[1],s.chapters.proof,a.chapters[2],s.chapters.steps,a.chapters[3],s.chapters.finale];
   if(testimonials.length>0)labels.splice(3,0,d.services.testimonials);
   const label=(index:number)=>labels[chapterIndex(index)];
+  // On a cold cache the contact form must not wait for multiple GitHub pages.
+  const { repos } = await getAllRepos(700);
   const contact=contactConfig();
   const {assunto,interesse}=await searchParams;
   const interest=typeof interesse==='string'?interesse:null;
@@ -100,8 +106,10 @@ export default async function Services({params,searchParams}:Props){
     <ChapterJump code={chapterCode(2)} label={label(2)}/>
     <section className="chapter chapter--proof" id="provas" aria-labelledby="proof-title"><div className="chapter__inner">
       <div className="chapter-head"><div><ChapterTag code={chapterCode(2)} label={label(2)}/><h2 id="proof-title" data-reveal="lines">{s.proof.title}</h2><p data-reveal="up">{s.proof.intro}</p></div></div>
-      <ProofConstellation stars={proofStars(lang)} copy={s.proof} locale={lang}/>
+      <ProofConstellation stars={proofStars(lang, undefined, totals(repos).stars)} copy={s.proof} locale={lang}/>
     </div></section>
+    <SpeakerLinks lang={lang} showTalks={false} />
+
     <ApprovedTestimonials items={testimonials} lang={lang} label={d.services.testimonials} code={code(3)}/>
     <ChapterJump code={chapterCode(3)} label={label(3)}/>
     <section className="chapter chapter--garden" id="jardins" aria-labelledby="garden-title"><div className="chapter__inner">

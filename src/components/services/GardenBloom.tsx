@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { useMotionEnabled } from '@/lib/use-motion';
 import { play } from '@/lib/sfx';
-import { serviceHref } from '@/lib/aurelia-controls';
+import { serviceHref, waitlistHref } from '@/lib/aurelia-controls';
 import type { GardenRecord } from '@/lib/aurelia-records';
 import type { Locale } from '@/i18n/config';
 import type { AureliaStoryCopy } from '@/i18n/aurelia-story';
@@ -59,7 +59,7 @@ export function GardenBloom({ records, copy, lang, waitlist }: { records: Garden
           <p className="aurelia-kicker">{copy.count.replace('{n}', String(i + 1).padStart(2, '0')).replace('{total}', total)}</p>
           <h3>{service.titulo[lang]}</h3>
           <p>{service.descricao[lang]}</p>
-          <a className="hero-link" href="#lista-de-espera">{waitlist}</a>
+          {subject !== 'palestra' && <Link className="hero-link" href={waitlistHref(lang, subject)}>{waitlist}</Link>}
           <Link className="button primary" data-magnetic href={serviceHref(lang, subject)}>{copy.cta}</Link>
         </li>)}</ol>
         <p className="bloom__scroll" aria-hidden="true">{copy.scroll}<i /></p>

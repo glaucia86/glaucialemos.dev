@@ -54,6 +54,7 @@
 .commercial-page .credibility-venues { margin-top: 1.25rem; }
 .commercial-page .credibility-venues ul { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
 .commercial-page .credibility-venues a { display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .7rem; border: 1px solid var(--hud-line); border-radius: 999px; color: var(--text-inverse); font-size: .78rem; text-decoration: none; background: color-mix(in srgb, var(--color-space-0) 70%, transparent); }
+.commercial-page .credibility-venues a.all-talks { color: var(--color-accent-200); border-color: currentColor; }
 .commercial-page .credibility-venues a:hover { border-color: var(--scene-accent, var(--aurora-teal)); }
 .commercial-page .credibility-venues a:focus-visible { outline: 3px solid var(--focus-inverse); outline-offset: 3px; }
 

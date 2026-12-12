@@ -15,14 +15,14 @@ const textHtml = (text: string) => renderToStaticMarkup(createElement('p', null,
 describe('Qwantyco partnership', () => {
   it('records the temporary partnership as the latest ongoing role', () => {
     expect(buildCareer(getCargos(), 2026 * 12 + 10)[0]).toMatchObject({
-      empresa: 'Qwantyco', cargo: 'AI Solutions Engineer | Business Development',
+      empresa: 'Qwantyco', cargo: 'Founding Engineer | AI Solutions & Strategic Partnerships',
       periodo: 'nov 2026 – atual', current: true,
     });
     expect(curateMilestones(getCargos()).at(-1)?.empresa).toBe('Qwantyco');
     expect(getCargos().find(item => item.empresa === 'Itaú Unibanco')?.periodo).toBe('mai 2026 – nov 2026');
   });
 
-  it.each(locales)('includes localized current work, future possibilities and company context in %s', lang => {
+  it.each(locales)('includes localized current work, product decisions and company context in %s', lang => {
     expect(role()?.detalhes).toBeDefined();
     const details = role().detalhes!;
     const copy = details[lang];
@@ -31,7 +31,7 @@ describe('Qwantyco partnership', () => {
     expect(copy.local).toContain('Rio de Janeiro');
     expect(copy.local).toMatch(/Híbrido|Hybrid/);
     expect(copy.descricao).toMatch(/potenciais clientes|potential clients|clientes potenciales/);
-    expect(copy.perspectivas).toMatch(/poderá incluir|may also involve|podrá incluir/);
+    expect(copy.perspectivas).toMatch(/decisões técnicas|technical decisions|decisiones técnicas/);
     expect(copy.empresa).toContain('Olív-IA');
     expect(copy.empresa).toMatch(/instância dedicada|dedicated instance|instancia dedicada/);
     const html = renderToStaticMarkup(createElement(CareerMap, {
@@ -54,7 +54,7 @@ describe('Qwantyco partnership', () => {
 
   it.each(locales)('keeps the personal identity independent of Qwantyco in %s', lang => {
     const d = getDictionary(lang);
-    expect(d.home.eyebrow).toBe('Principal Software Engineer | AI Engineering');
+    expect(d.home.eyebrow).toBe('Principal Software Engineer · Applied AI');
     expect(JSON.stringify({ home: d.home, about: d.about, intro: d.journey.intro, crew: d.holonet.crew, log: d.niveora.log })).not.toContain('Qwantyco');
   });
 });

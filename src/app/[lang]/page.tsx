@@ -34,7 +34,13 @@ import { Portrait } from "@/components/credibility/Portrait";
 import { OfferFormats } from "@/components/credibility/OfferFormats";
 import { commercial } from "@/i18n/commercial";
 
+import { homeGraph, pageMetadata } from "@/lib/seo";
+
 export const revalidate = 86400;
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return isLocale(lang) ? pageMetadata(lang, "home", getDictionary(lang).metadata) : {};
+}
 
 const glows = ["var(--energy-blue)", "var(--energy-green)", "var(--energy-purple)", "var(--energy-gold)"];
 const code = (index: number) => `✦ ${String(index + 1).padStart(2, "0")}`;
@@ -63,6 +69,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return <main id="main" className="home-page commercial-page" data-sound-world="observatory" tabIndex={-1}>
     <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraph(lang)).replace(/</g, "\\u003c") }} />
     <BootSequence lines={bootLines} granted={h.boot.granted} skip={h.boot.skip} label={h.boot.label} />
     <ReadingProgress />
 
@@ -104,6 +111,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </div>
     </div>
 
+
     {/* Chapter 2 — Who I am: the short timeline here, the detailed map in a dialog (no detour to another page). */}
     <section className="chapter chapter--crew" id="tripulante" aria-labelledby="crew-title">
       <div className="chapter__inner crew-grid">
@@ -114,7 +122,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <span className="holo-card__scan" aria-hidden="true" />
             <figcaption><span className="holo-card__name">Glaucia Lemos</span><span className="holo-card__class">{h.crew.card}</span></figcaption>
           </figure>
-          <span className="holo-card__id" aria-hidden="true">ID · GL-0001 · PRINCIPAL SWE · AI LEAD · MVP</span>
+          <span className="holo-card__id" aria-hidden="true">ID · GL-0001 · {d.home.eyebrow} · MVP</span>
         </div>
         <div className="crew-copy">
           <ChapterTag index={1} label={h.episodes[1]} />

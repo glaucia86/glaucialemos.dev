@@ -16,7 +16,9 @@ describe('schema compartilhado de contato', () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       const errors = result.error.flatten().fieldErrors;
-      for (const [field, message] of Object.entries(contactCopy[lang].errors)) expect(errors[field as keyof typeof errors]).toEqual([message]);
+      for (const field of ['name', 'email', 'service', 'message', 'consent'] as const)
+        expect(errors[field]).toEqual([contactCopy[lang].errors[field]]);
+      expect(errors.company).toBeUndefined();
     }
     expect(contactSchema(lang).safeParse({ ...valid, consent: 'on' }).success).toBe(false);
     expect(contactSchema(lang).safeParse({}).success).toBe(false);
@@ -24,6 +26,13 @@ describe('schema compartilhado de contato', () => {
   it.each([['name', 120], ['company', 160], ['message', 5000]] as const)('limita %s', (field, max) => {
     expect(contactSchema('pt').safeParse({ ...valid, [field]: 'a'.repeat(max) }).success).toBe(true);
     expect(contactSchema('pt').safeParse({ ...valid, [field]: 'a'.repeat(max + 1) }).success).toBe(false);
+  });
+  it('accepts email alone and validates either provided channel', () => {
+    const schema = contactSchema('pt');
+    const guest = { ...valid, company: '', linkedin: '', email: 'dev@example.org' };
+    expect(schema.safeParse(guest).success).toBe(true);
+    expect(schema.safeParse({ ...guest, email: 'invalid' }).success).toBe(false);
+    expect(schema.safeParse({ ...guest, linkedin: 'invalid' }).success).toBe(false);
   });
   it('usa o catálogo e acrescenta consultoria sem confundi-la com mentoria', () => {
     for (const lang of ['pt', 'en', 'es'] as const) {
