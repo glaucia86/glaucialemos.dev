@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { MobileEggCopy } from "@/i18n/mobile-eggs";
 import { MOBILE_REVEAL_EVENT, sessionHintOrder, type MobileWorld } from "@/lib/mobile-eggs";
 
@@ -9,8 +9,8 @@ import { MOBILE_REVEAL_EVENT, sessionHintOrder, type MobileWorld } from "@/lib/m
 const visitOrders = new Map<MobileWorld, ReturnType<typeof sessionHintOrder>>();
 
 // Mounted only in MOBILE_EGG_QUERY. No discovery subscription or found-state input.
-export function MobileComlinkSheet({ world, copy, open, onDismiss }: {
-  world: MobileWorld; copy: MobileEggCopy; open: boolean; onDismiss: () => void;
+export function MobileComlinkSheet({ world, copy, open, onDismiss, passport }: {
+  passport?: ReactNode; world: MobileWorld; copy: MobileEggCopy; open: boolean; onDismiss: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -65,6 +65,7 @@ export function MobileComlinkSheet({ world, copy, open, onDismiss }: {
         <h2 id="mobile-comlink-title">{copy.ui.sheetTitle}</h2>
         <button type="button" aria-label={copy.ui.sheetClose} onClick={onDismiss}>×</button>
       </header>
+      {passport}
       <ul className="mobile-comlink-sheet__hints">{hints.map(h => <li key={h.id}>
         <button type="button" onClick={() => {
           // Release the modal and return focus before revealing the panorama; no tooltip or PLAY event.

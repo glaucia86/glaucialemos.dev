@@ -174,6 +174,14 @@ Las integraciones de red revalidan los datos cada 24 horas. El endpoint de Luma 
 
 **El mapa representa la presencia con precisión:** los eventos remotos son señales, nunca marcadores de ciudades visitadas. Los países con participación presencial se cuentan por separado de los representados remotamente. Eventos utiliza filtros GET que también funcionan sin JavaScript; la versión mejorada actualiza los resultados en la misma página.
 
+### Pasaporte de la Galaxia
+
+Abre la radio estelar o el pie de página para ver tus sellos, acariciar a Prince y volver a otros mundos. Las estrellas del archivo de Marte y de los estantes de Lúmina guardan favoritos. El último enlace depende del descubrimiento original en la radio. En **Datos del viaje** puedes pausar los sellos o borrar el pasaporte. El navegador guarda los datos en `galaxia-encantada:passport:v1`. La tarjeta PNG incluye los sellos y los totales. Los favoritos siguen siendo privados.
+
+**Novedades** usa el artículo más reciente de `artigos.json`, el libro de `src/data/profile.ts` y la agenda de Atlas. La constelación cambia en marzo, junio, septiembre y diciembre según el horario de São Paulo. **Entre bastidores** muestra el arte del Observatorio. Abre los tres casos en `/es/projetos#laboratorio` para probar las simulaciones locales. `RelatedMaterials.tsx` vincula las charlas con materiales de estudio según la URL de origen.
+
+Ejecuta `npm test` y, después de compilar, `npm run test:browser -- passport`.
+
 <a id="accessibility"></a>
 
 ## Hecho para quien está a los controles

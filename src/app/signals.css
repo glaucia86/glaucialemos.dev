@@ -41,3 +41,28 @@
   .signal-log__pair { grid-template-columns: 1fr; }
   .speaker-links { justify-content: flex-start; }
 }
+
+.mars-lab {
+  padding: 1rem; margin: 1rem 0; min-width: 0; border: 1px solid var(--border-inverse);
+  background: var(--color-space-1); color: var(--text-inverse); text-align: left;
+}
+.mars-lab legend { padding-inline: .5rem; color: var(--energy-green); font: .9rem var(--font-departure), monospace; }
+.mars-lab label { display: block; padding-block: .6rem; line-height: 1.5; cursor: pointer; }
+.mars-lab input { accent-color: var(--energy-green); cursor: pointer; }
+.mars-lab input[type=range] { display: block; width: 100%; min-height: 44px; }
+.mars-lab input[type=checkbox] { margin: 0 .75rem 0 0; width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+.mars-lab pre, .mars-lab output:not(:empty) {
+  display: block; padding: .85rem; background: #0a1122; color: #baf6dc; white-space: pre-wrap;
+  margin-block: .6rem; overflow-wrap: anywhere; font: .9rem/1.6 var(--font-mono);
+}
+.mars-lab output:empty { display: none; }
+.mars-lab button {
+  background: var(--energy-green); color: #071b1b; border: 1px solid transparent; cursor: pointer;
+  min-height: 44px; padding: .5rem 1rem; margin-top: .6rem; margin-right: .5rem; font: .9rem var(--font-departure), monospace;
+}
+.mars-lab button.mars-lab__reset { background: transparent; color: var(--text-inverse); border-color: var(--border-inverse); }
+.mars-lab :is(button,input):focus-visible, .log-related a:focus-visible { outline: 3px solid var(--focus-inverse); outline-offset: 2px; }
+.log-related { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.log-related a { display: inline-flex; align-items: center; min-height: 44px; color: var(--atlas-cyan); font-size: .9rem; text-underline-offset: .25em; }
+.log-related a:hover { color: var(--atlas-gold); }
+#agenda { scroll-margin-top: calc(var(--header-height) + 1rem); }

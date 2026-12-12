@@ -1,0 +1,149 @@
+/* A page of the Comlink, away from the original scenes and their motion timelines. */
+button.passport-open, button.passport-star {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem; flex: none;
+  font: 400 .85rem/1.35 var(--font-departure), monospace; color: var(--energy-green);
+  background: transparent; border: 1px solid var(--hud-line); padding: .65rem .9rem;
+  min-height: 44px; min-width: 44px; cursor: pointer; text-align: left;
+}
+.comlink__scroll-content .passport-open { width: 100%; margin-bottom: 1rem; }
+.mobile-comlink-sheet__panel .passport-open { margin: .5rem .9rem max(1rem, env(safe-area-inset-bottom)); }
+button.passport-open:hover { border-color: currentColor; }
+button.passport-star { padding: 0; border: 0; color: var(--text-inverse-muted); }
+button.passport-star:is(:hover, [aria-pressed=true]) { color: #ffdb88; }
+.repo-card__bottom { display: flex; align-items: flex-start; gap: .35rem; margin-top: auto; border-top: 1px dashed var(--hud-line); }
+.repo-card__bottom .repo-card__stats { flex: 1; margin: 0; border: none; }
+:is(.passport-open, .passport-star, .passport :is(a, summary, button)):focus-visible {
+  outline: 3px solid #ffdc8e; outline-offset: 2px;
+}
+html:has(.passport[open]) { overflow: hidden; }
+html:has(.passport[open]) :is(.fx-cursor, .fx-trail) { visibility: hidden; }
+html body dialog.passport {
+  --mint: #99f2c2; --gold: #ffda88; --paper: #f3f6fc; --sub: #b9c8db;
+  --line: #324561; --pad: clamp(1rem, 3.7vw, 2.1rem);
+  width: 57rem; padding: 0; border: 1px solid #526681; background: #0a1225;
+  color: var(--paper); margin: auto; inset: 0; box-shadow: 0 18px 80px #040614ac;
+  font: 400 1rem/1.5 var(--font-sans); overflow-wrap: anywhere; color-scheme: dark;
+}
+.passport::backdrop { background: rgb(2 5 17 / 84%); }
+.passport :where(h2,h3,p,ul,ol) { margin: 0; }
+.passport h3 { font: 500 1rem/1.4 var(--font-departure), monospace; margin-bottom: .7rem; color: var(--gold); }
+.passport p { color: var(--sub); line-height: 1.55; font-size: .98rem; }
+.passport a { color: var(--mint); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.passport a:is(:hover, :focus-visible) { color: var(--gold); }
+.passport button, .passport summary {
+  background: transparent; color: var(--sub); font: 400 .88rem/1.45 var(--font-departure), monospace;
+  cursor: pointer; min-height: 44px; min-width: 44px; border: 1px solid var(--line); padding: .6rem .8rem;
+}
+.passport button:is(:hover, [aria-pressed=true]) { color: var(--mint); border-color: var(--mint); }
+.passport .pp-close {
+  position: absolute; top: .8rem; right: .8rem; z-index: 2; font-size: 1.7rem; padding: 0;
+  color: var(--paper); line-height: 1; background: #070e20e0; border-color: #8793a7;
+}
+.pp-horizon {
+  isolation: isolate; position: relative; padding: 2.2rem var(--pad); overflow: hidden;
+  background: linear-gradient(90deg, #060d21 2%, #060d21be 44%, transparent 84%),
+    linear-gradient(transparent 62%, #0a1225 100%), var(--plate) center 60% / cover;
+}
+.pp-id, .pp-count { font: 400 .83rem/1.45 var(--font-departure), monospace; color: var(--mint); }
+.pp-id { letter-spacing: .1em; color: var(--gold); }
+.pp-horizon h2 {
+  font: 600 clamp(1.5rem, 4.5vw, 2.5rem)/1.1 var(--font-sans);
+  color: white; margin: .45rem 0 .85rem; max-width: 72%; text-wrap: balance; letter-spacing: -.04em;
+}
+.pp-count span { margin: 0 .55rem; color: var(--gold); }
+.pp-dog { position: absolute; z-index: -1; height: 79%; object-fit: contain; object-position: center bottom; width: 19%; right: 8%; bottom: 3%; filter: drop-shadow(0 5px 7px #000b); }
+.pp-tabs {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-inline: var(--pad); border-block: 1px solid var(--line);
+}
+.pp-tabs button { min-height: 52px; padding: .55rem .2rem; border: 0; border-bottom: 2px solid transparent; }
+.pp-tabs button[aria-pressed=true] { background: linear-gradient(transparent, #99f2c213); }
+.pp-panel a .pp-arrow { font-family: var(--font-departure); white-space: nowrap; }
+.pp-panel { padding: 1.3rem var(--pad) 1.6rem; }
+.pp-route, .pp-actions, .pp-row, .pp-saved li, .pp-memory { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+.pp-route, .pp-actions, .pp-saved li, .pp-memory { justify-content: space-between; }
+.pp-route a, .pp-row a { font-size: .94rem; }
+.pp-marks {
+  display: flex; flex-wrap: wrap; list-style: none; padding: 0; justify-content: center; margin: 1.25rem -.7rem;
+  row-gap: .9rem;
+}
+.pp-marks li { width: calc(100% / 7); min-width: 0; }
+.pp-marks li > :is(a,span) {
+  display: flex; flex-direction: column; align-items: center; gap: .6rem; font: .83rem/1.45 var(--font-departure), monospace;
+  color: var(--sub); text-decoration: none; text-align: center;
+}
+.pp-marks li[data-stamped=true] a { color: var(--ink); }
+.pp-marks li a[aria-current=page] { text-decoration: underline; }
+.pp-medal {
+  width: min(76px, 78%); aspect-ratio: 1; display: grid; place-items: center; position: relative; isolation: isolate;
+  border-radius: 50%; border: 1px dashed #6c7d99; color: #c4cce4; background: #101e38;
+}
+.pp-medal img { object-fit: cover; border-radius: 50%; padding: 4px; opacity: .45; filter: grayscale(.6); }
+.pp-medal b {
+  position: absolute; right: -3px; bottom: -1px; background: #192844; border: 2px solid #0a1225;
+  border-radius: 50%; height: 1.65rem; min-width: 1.65rem; display: grid; place-items: center; font: .74rem var(--font-departure);
+}
+.pp-medal > span { font-size: 1.65rem; color: var(--gold); }
+.pp-marks :is([data-stamped=true], :hover) .pp-medal { border: 2px solid var(--ink); box-shadow: 0 0 18px color-mix(in srgb, var(--ink) 17%, transparent); }
+.pp-marks :is([data-stamped=true], :hover) img { opacity: 1; filter: none; }
+[data-stamped=true] .pp-medal b { background: var(--ink); color: #0a1225; font: bold .95rem var(--font-sans); }
+.pp-memory { padding: 1rem 0; border-block: 1px dashed var(--line); margin-bottom: 1.1rem; }
+.pp-memory div { flex: 1 1 18rem; }
+.pp-memory strong { color: var(--gold); font: 1rem var(--font-departure); }
+.pp-memory button { color: var(--gold); }
+.passport .pp-download { background: var(--mint); border-color: var(--mint); color: #071b1b; }
+.passport .pp-download:hover { color: #071b1b; background: var(--gold); border-color: var(--gold); }
+.pp-actions summary { border: none; padding-inline: 0; }
+.pp-actions details[open] { width: 100%; }
+.pp-actions p, .pp-making p { margin-block: .7rem; }
+.pp-saved { list-style: none; padding: 0; }
+.pp-saved li { padding-bottom: .85rem; margin-bottom: .85rem; border-bottom: 1px dashed var(--line); }
+.pp-saved a { flex: 1 1 17rem; }
+.pp-news, .pp-making { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.pp-stage { aspect-ratio: 16/9; isolation: isolate; position: relative; }
+.pp-stage .pp-crew { position: absolute; bottom: 7%; height: 52%; width: auto; left: 76%; }
+.pp-stage .pp-zoom { position: absolute; height: 84%; width: auto; left: 8%; bottom: 6%; filter: drop-shadow(0 3px 6px #070e20); }
+.pp-stories > a { display: block; margin-bottom: 1.1rem; }
+.pp-stars {
+  --light: #ffdb80; position: relative; height: 11rem; margin-bottom: .7rem; border: 1px solid var(--line);
+  background: linear-gradient(#03071d77, #0a1225c9), url('/galaxia/scenes/earth-observatory/background.webp') center 3% / 130% auto;
+}
+.pp-stars[data-season="1"] { --light: #ffaf8a; }
+.pp-stars[data-season="2"] { --light: #92f1ff; }
+.pp-stars[data-season="3"] { --light: #ffbddd; }
+.pp-stars svg { width: 100%; height: 100%; }
+.pp-stars line { stroke: #b1c9ed; stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.pp-stars line[data-on=true] { stroke: var(--light); stroke-width: 2; stroke-dasharray: none; }
+.pp-stars button svg { width: 21px; height: 21px; display: block; margin: auto; }
+.pp-stars button { position: absolute; transform: translate(-50%,-50%); padding: 0; color: white; background: #080e23d9; border-radius: 50%; font-size: 1.33rem; }
+.pp-stars button[aria-pressed=true] { cursor: default; border-color: var(--light); color: var(--light); box-shadow: 0 0 18px var(--light); }
+@media (max-width: 800px) {
+  .pp-marks li { width: 25%; }
+  .pp-horizon .pp-dog { height: 65%; right: 8%; }
+  .pp-news, .pp-making { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  html body dialog.passport { max-width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .pp-horizon { padding-block: 1.4rem 1rem; }
+  .pp-horizon h2 { max-width: 64%; }
+  .pp-horizon .pp-dog { height: 50%; width: 23%; right: 4%; bottom: 9%; }
+  .passport .pp-close { top: .4rem; right: .4rem; }
+  .pp-id { display: block; padding-right: 2rem; }
+  .pp-count { text-shadow: 0 1px 3px #000, 0 0 10px #000; }
+  .pp-id, .pp-count { font-size: .72rem; letter-spacing: .02em; }
+  .pp-count span { margin: 0 .15rem; }
+  .pp-tabs { grid-template-columns: 1fr 1fr; }
+  .pp-tabs button { min-height: 44px; font-size: .8rem; }
+  .pp-panel { padding-top: 1rem; }
+  .pp-marks li > :is(a,span) { font: 500 .75rem/1.25 var(--font-sans); }
+  .pp-marks li:first-child { width: 29%; }
+  .pp-marks li:nth-child(2) { width: 24%; }
+  .pp-marks li:nth-child(3), .pp-marks li:nth-child(4) { width: 23%; }
+  .pp-marks .pp-medal { width: min(3.6rem, 78%); }
+  .pp-memory p, .pp-panel p { font-size: .93rem; }
+  .pp-actions .pp-row, .pp-memory button, .pp-download { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) .pp-dog[data-greeting=true] { animation: greet .38s ease-out; }
+  html:not(.reduce-motion) .pp-stars button[aria-pressed=true] { transition: box-shadow .35s ease; }
+}
+@keyframes greet { 45% { transform: translateY(-6%) rotate(-3deg); } }

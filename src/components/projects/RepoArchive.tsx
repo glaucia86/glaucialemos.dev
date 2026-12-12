@@ -1,5 +1,7 @@
 "use client";
 
+import { Bookmark } from "../passport/Bookmark";
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Flip } from "@/lib/gsap";
 import { motionAllowed } from "@/lib/use-motion";
@@ -118,11 +120,14 @@ export function RepoArchive({ repos, copy, locale, githubUrl, benches, children 
           <h3><a href={repo.url} target="_blank" rel="noopener noreferrer">{repo.nome}<span aria-hidden="true"> ↗</span></a></h3>
           <p className="repo-card__desc">{repo.descricao}</p>
           {repo.topicos.length > 0 && <ul className="repo-card__topics">{repo.topicos.slice(0, 4).map((topic) => <li key={topic}>{topic}</li>)}</ul>}
-          <dl className="repo-card__stats">
-            <div><dt>{copy.stars}</dt><dd>★ {format.format(repo.estrelas)}</dd></div>
-            <div><dt>{copy.forks}</dt><dd>⑂ {format.format(repo.forks)}</dd></div>
-            {repo.atualizado && <div><dt>{copy.updated}</dt><dd>{dates.format(new Date(`${repo.atualizado}T00:00:00Z`))}</dd></div>}
-          </dl>
+          <div className="repo-card__bottom">
+            <dl className="repo-card__stats">
+              <div><dt>{copy.stars}</dt><dd>★ {format.format(repo.estrelas)}</dd></div>
+              <div><dt>{copy.forks}</dt><dd>⑂ {format.format(repo.forks)}</dd></div>
+              {repo.atualizado && <div><dt>{copy.updated}</dt><dd>{dates.format(new Date(`${repo.atualizado}T00:00:00Z`))}</dd></div>}
+            </dl>
+            <Bookmark title={repo.nome} url={repo.url} locale={locale} />
+          </div>
           {benches[repo.nome]}
         </article>
       </li>)}
