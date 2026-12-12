@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { book, recommendations } from '@/data/profile';
 import type { Locale } from '@/i18n/config';
+import { MarsLab } from './projects/MarsLab';
+import { marsLabs } from '@/i18n/mars-labs';
 import { highlights } from '@/i18n/highlights';
 import { series } from '@/lib/lumina-records';
 import { sortRepos } from '@/lib/repos';
@@ -20,6 +22,7 @@ export function Highlights({ lang }: Props) {
         <p>{t.intro}</p>
         <ol>{gateway.parts.map(part => <li key={part.url}><a href={part.url} hrefLang="pt-BR">{part.titulo}</a></li>)}</ol>
         <a href={`${github}/mcp-gateway-typescript`}>{t.code} ↗</a>
+        <Link href={`/${lang}/projetos#laboratorio`}>{marsLabs[lang].practice} →</Link>
       </article>
       <article id="livro">
         <p className="signal-label">{t.book} · Packt</p>
@@ -44,13 +47,20 @@ export function LabNotes({ lang, repos }: Props & { repos: Projeto[] }) {
         <details>
           <summary>{t.price}</summary>
           <p>{t.priceBody}</p>
+          <MarsLab lang={lang} kind="cost" />
           <a href={`${github}/sabor-da-maria-hermes-agent`}>{t.code} ↗</a>
         </details>
         <details>
           <summary>{t.approval}</summary>
           <p>{t.approvalBody}</p>
+          <MarsLab lang={lang} kind="race" />
           <a href={guide}>{t.guide} ↗</a>
           <a href={`${github}/procurement-hub-lab`}>{t.code} ↗</a>
+        </details>
+        <details>
+          <summary>{marsLabs[lang].review}</summary>
+          <MarsLab lang={lang} kind="review" />
+          <Link href={`/${lang}/eventos?q=Spec+ao+Harness#diario`}>{marsLabs[lang].talks} →</Link>
         </details>
         <Link href={`/${lang}/conteudo#mcp`}>{t.series} →</Link>
       </div>

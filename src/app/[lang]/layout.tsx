@@ -7,12 +7,14 @@ import "../site-guides.css";
 import "../responsive.css";
 import "../mobile-eggs.css";
 import "../signals.css";
+import "../passport.css";
 import { chromeDictionary, getDictionary } from "@/i18n/dictionaries";
 import { isLocale, locales } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteMetrics } from "@/components/SiteMetrics";
+import { newestArticle } from "@/lib/lumina-records";
 import { SiteChrome } from "@/components/SiteChrome";
 import localFont from "next/font/local";
 
@@ -39,7 +41,7 @@ export default async function LangLayout({ children, params }: Props) {
 
   return (
     <html lang={lang === "pt" ? "pt-BR" : lang} className={`${geist.variable} ${geistMono.variable} ${departure.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning><SiteMetrics /><SiteChrome lang={lang} dictionary={chromeDictionary(lang)}>{children}</SiteChrome></body>
+      <body suppressHydrationWarning><SiteMetrics /><SiteChrome latest={newestArticle()} lang={lang} dictionary={chromeDictionary(lang)}>{children}</SiteChrome></body>
     </html>
   );
 }

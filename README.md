@@ -174,6 +174,14 @@ Live integrations revalidate every 24 hours. Luma's endpoint is undocumented; th
 
 **The map represents presence accurately:** remote events are signals, never visited-city markers. Countries with in-person appearances are counted separately from those represented remotely. Events use GET filters that also work without JavaScript; enhancement updates results in place.
 
+### Galaxy passport
+
+Open the star radio or the footer to see your stamps, pet Prince and revisit worlds. Stars in the Mars archive and Lúmina shelves save favorites. The final link follows the original radio discovery. In **Trip data**, pause stamps or clear the passport. The browser stores this data under `galaxia-encantada:passport:v1`. The PNG card includes stamps and counts. Favorites stay private.
+
+**News** reads the newest entry in `artigos.json`, the book in `src/data/profile.ts` and the Atlas agenda. The constellation rotates in March, June, September and December on São Paulo time. **Behind the scenes** shows the Observatory artwork. Open the three cases at `/en/projetos#laboratorio` to try the local simulations. `RelatedMaterials.tsx` maps selected talks to study materials by source URL.
+
+Run `npm test` and, after building, `npm run test:browser -- passport`.
+
 <a id="accessibility"></a>
 
 ## Built for the person at the controls

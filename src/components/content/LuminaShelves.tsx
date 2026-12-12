@@ -1,5 +1,7 @@
 "use client";
 
+import { Bookmark } from "../passport/Bookmark";
+
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { bringIntoView, discover, onEgg } from "@/lib/eggs";
 import { play } from "@/lib/sfx";
@@ -122,6 +124,7 @@ export function LuminaShelves({ articles, echoes, copy, languages, locale }: Pro
             <h3><a href={article.url} target="_blank" rel="noopener noreferrer">{article.titulo}<span aria-hidden="true"> ↗</span></a></h3>
             <p className="shelf-card__foot">
               <span className="shelf-card__lang" style={{ "--beam": LANGUAGE_COLORS[article.idioma] } as CSSProperties}>{languages[article.idioma]}</span>
+              <Bookmark title={article.titulo} url={article.url} locale={locale} />
             </p>
             {echo && <details className="echo" onToggle={onEcho}>
               <summary aria-label={copy.echo.label} title={copy.echo.label}><span className="echo__twin" aria-hidden="true"><i /><i /></span><span className="echo__text">{copy.echo.label}</span></summary>

@@ -11,6 +11,8 @@ import { SmoothScroll } from "./motion/SmoothScroll";
 import { FxLayer } from "./motion/FxLayer";
 import { getAudioLevels, isSoundEnabled, setAudioLevels, setSoundEnabled } from "@/lib/sfx";
 import { KONAMI_GESTURES, discover, emitEgg, gestureOf, konamiStep, onEgg } from "@/lib/eggs";
+import type { Artigo } from "@/lib/types";
+import { PassportGate } from "./passport/PassportGate";
 import { Comlink } from "./Comlink";
 import { StickyCta } from "./StickyCta";
 import { DeepNight } from "./eggs/ExtraEggs";
@@ -33,7 +35,7 @@ function StarMap() {
 // Reading order: who I am, what I built, where I spoke, how to hire me; content (mostly external links) last.
 export const routes = [["home", ""], ["about", "sobre"], ["projects", "projetos"], ["events", "eventos"], ["services", "servicos"], ["content", "conteudo"]] as const;
 
-export function SiteChrome({ lang, dictionary, children }: Readonly<{ lang: Locale; dictionary: ChromeDictionary; children: ReactNode }>) {
+export function SiteChrome({ lang, dictionary, children, latest }: Readonly<{ lang: Locale; latest: Artigo; dictionary: ChromeDictionary; children: ReactNode }>) {
   const pathname = usePathname(); const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -156,7 +158,7 @@ export function SiteChrome({ lang, dictionary, children }: Readonly<{ lang: Loca
     <footer>
       <div className="footer-hud" aria-hidden="true"><span>GL-OS // GALÁXIA ENCANTADA</span><span className="footer-hud__signal"><i /><i /><i /><i /></span><span>{dictionary.holonet.credits.end}</span></div>
       <div><strong>Glaucia Lemos</strong><p>{dictionary.footer.tagline}</p></div><SocialLinks labels={dictionary.footer.socialLabels} />
-      <small>© {new Date().getFullYear()} · {dictionary.footer.rights}<button type="button" className="footer-top" onClick={top}>{dictionary.holonet.credits.top} <span aria-hidden="true">↑</span></button></small>
+      <small>© {new Date().getFullYear()} · {dictionary.footer.rights}<PassportGate latest={latest} key={pathname} lang={lang} pathname={pathname} /><button type="button" className="footer-top" onClick={top}>{dictionary.holonet.credits.top} <span aria-hidden="true">↑</span></button></small>
       <p className="footer-notice">{dictionary.footer.independenceNotice}</p>
     </footer>
     {invite && <aside className="sound-invite" aria-label={dictionary.holonet.sound.settings}>

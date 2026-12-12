@@ -12,6 +12,7 @@ import { EGGS, FOUND_EVENT, discover, emitEgg, eggsFor, forget, getFoundSnapshot
 import { useDiscoveries } from "@/lib/use-discoveries";
 import { epilogueRemaining } from "@/lib/epilogue";
 import { play } from "@/lib/sfx";
+import { PassportButton } from "./passport/PassportGate";
 import { MobileComlinkSheet } from "./mobile/MobileComlinkSheet";
 
 
@@ -184,7 +185,7 @@ export function Comlink({ copy, pathname, slot, hintReady = false }: { copy: Com
 
   return <>
     {mobile && <MobileComlinkSheet key={pathname} world={page === "global" ? "home" : page}
-      copy={mobileEggs[isLocale(lang) ? lang : defaultLocale]} open={sheetOpen} onDismiss={() => setSheetOpen(false)} />}
+      copy={mobileEggs[isLocale(lang) ? lang : defaultLocale]} passport={<PassportButton lang={isLocale(lang) ? lang : defaultLocale} dismiss={() => setSheetOpen(false)} />} open={sheetOpen} onDismiss={() => setSheetOpen(false)} />}
     {slot && createPortal(<button type="button" className="comlink-toggle" aria-label={copy.open} aria-haspopup="dialog" title={`${copy.open} (\`)`} data-fresh={!mobile && fresh || undefined} onClick={open}>
       <svg viewBox="0 0 12 20" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
         <path fill="#5b6478" d="M8 0h1v6H8z" /><path className="comlink-toggle__tip" fill="#ff4d5e" d="M8 0h1v1H8z" />
@@ -231,6 +232,7 @@ export function Comlink({ copy, pathname, slot, hintReady = false }: { copy: Com
         <div className="comlink__scroll-frame">
           <div ref={scroll} className="comlink__scroll" data-lenis-prevent="" tabIndex={0} role="region" aria-labelledby="comlink-title">
             <div ref={scrollContent} className="comlink__scroll-content">
+              <PassportButton lang={isLocale(lang) ? lang : defaultLocale} dismiss={() => dialog.current?.close()} />
               {remainingDiscoveries("curious-letter", found) === 0 && <button type="button" className="comlink__envelope" onClick={() => run("curious-letter")}><span aria-hidden="true">✉</span> {copy.letter.open}</button>}
               {count > 0 && <button type="button" className="comlink__reset" data-confirming={confirming || undefined} onClick={wipe}>
                 <span aria-hidden="true">{confirming ? "!" : "⟲"}</span>{confirming ? copy.resetConfirm.replace("{n}", String(count)) : copy.reset}
