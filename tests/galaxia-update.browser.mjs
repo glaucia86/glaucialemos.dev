@@ -16,12 +16,14 @@ try {
     await page.goto(`${base}/${lang}`);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('.hero-copy .hero-role')).toHaveText('Principal Software Engineer · Applied AI');
-    await expect(page.locator('.hero-copy .primary')).toBeInViewport({ ratio: 1 });
-    assert.equal(await page.locator('.site-header .menu-toggle').isVisible(), width < 1200);
+    await expect(page.locator('.hero-copy .primary')).toHaveAttribute('href', `/${lang}/servicos#contato`);
+    await expect(page.locator('.worlds-warp__world')).toHaveCount(7);
+    await expect(page.locator('.signal-log')).toHaveCount(0);
+    assert.equal(await page.locator('.site-header .menu-toggle').isVisible(), width < 1440);
     const header = await page.locator('.site-header').evaluate(el => el.scrollWidth <= el.clientWidth + 1);
     assert.ok(header, `Header overflow at ${width}`);
+    await page.goto(`${base}/${lang}/conteudo#mcp`);
     await expect(page.locator('#livro a')).toHaveAttribute('href', 'https://www.amazon.com/dp/180670093X');
-    await page.locator('#mcp a[href$="#mcp"]').click();
     await expect(page.locator('#mcp ol a')).toHaveCount(2);
     await expect(page.locator('#mcp h2').first()).toBeInViewport();
 

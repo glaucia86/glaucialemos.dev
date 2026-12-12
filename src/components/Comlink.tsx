@@ -185,7 +185,7 @@ export function Comlink({ copy, pathname, slot, hintReady = false }: { copy: Com
   return <>
     {mobile && <MobileComlinkSheet key={pathname} world={page === "global" ? "home" : page}
       copy={mobileEggs[isLocale(lang) ? lang : defaultLocale]} open={sheetOpen} onDismiss={() => setSheetOpen(false)} />}
-    {slot && createPortal(<button type="button" className="comlink-toggle" aria-label={`${copy.open} · ${count}/${total}`} aria-haspopup="dialog" title={`${copy.open} (\`)`} data-fresh={!mobile && fresh || undefined} onClick={open}>
+    {slot && createPortal(<button type="button" className="comlink-toggle" aria-label={copy.open} aria-haspopup="dialog" title={`${copy.open} (\`)`} data-fresh={!mobile && fresh || undefined} onClick={open}>
       <svg viewBox="0 0 12 20" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
         <path fill="#5b6478" d="M8 0h1v6H8z" /><path className="comlink-toggle__tip" fill="#ff4d5e" d="M8 0h1v1H8z" />
         <path fill="#2b3142" d="M2 6h8v13H2z" /><path fill="#8d96ab" d="M3 7h6v4H3z" /><path className="comlink-toggle__screen" fill="#7cf29a" d="M4 8h4v2H4z" />

@@ -50,9 +50,9 @@ describe("full-bleed hero geometry", () => {
     expect(css).toContain("white-space: nowrap; overflow: hidden; text-overflow: ellipsis");
   });
 
-  it("keeps scroll pinning on spacious fine-pointer screens", () => {
+  it("does not gate hero cover/choreography on desktop or pointer capabilities", () => {
     const motion = read("src/lib/gsap.ts");
-    expect(motion).toContain('HERO_OVERLAY = "(min-width: 901px) and (min-height: 600px) and (hover: hover) and (pointer: fine)"');
+    expect(motion).toContain('HERO_OVERLAY = "(min-width: 0px)"');
     expect(motion).toContain('hero.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"');
     for (const component of ["home/Observatory", "about/Niveora", "projects/Mars", "content/Lumina", "events/Atlas", "services/Aurelia"]) {
       expect(read(`src/components/${component}Motion.tsx`)).toMatch(/start:\s*\(\)\s*=>\s*heroScrollStart\(section\)/);

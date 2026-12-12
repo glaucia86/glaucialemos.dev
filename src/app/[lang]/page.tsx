@@ -2,7 +2,6 @@ import "../home.css";
 import "../credibility.css";
 import "../career-map.css";
 import "../worlds-warp.css";
-import { Highlights } from "@/components/Highlights";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +32,6 @@ import { getContribuicoesComEstrelas, getTopRepos } from "@/lib/github";
 import { socialLinks } from "@/data/social";
 import { Portrait } from "@/components/credibility/Portrait";
 import { OfferFormats } from "@/components/credibility/OfferFormats";
-import { highlights } from "@/i18n/highlights";
 import { commercial } from "@/i18n/commercial";
 
 import { homeGraph, pageMetadata } from "@/lib/seo";
@@ -97,7 +95,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="hero-role">{d.home.eyebrow}</p>
           <p className="page-hero__subtitle">{d.home.value}</p>
           <div className="actions">
-            <Link className="button primary" data-magnetic href={`/${lang}/servicos#contato`} aria-describedby="hero-cta-note"><span className="wide-action">{commercial[lang].cta}</span><span className="short-action">{highlights[lang].proposal}</span></Link>
+            <Link className="button primary" data-magnetic href={`/${lang}/servicos#contato`} aria-describedby="hero-cta-note">{commercial[lang].cta}</Link>
             <a className="hero-link" href="#formatos">{d.home.secondaryCta} <span aria-hidden="true">↓</span></a>
           </div>
           <p className="cta-note" id="hero-cta-note">{commercial[lang].ctaNote}</p>
@@ -113,7 +111,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </div>
     </div>
 
-    <Highlights lang={lang} />
 
     {/* Chapter 2 — Who I am: the short timeline here, the detailed map in a dialog (no detour to another page). */}
     <section className="chapter chapter--crew" id="tripulante" aria-labelledby="crew-title">

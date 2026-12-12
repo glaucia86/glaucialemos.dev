@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { book, recommendations } from '@/data/profile';
 import type { Locale } from '@/i18n/config';
-import { getDictionary } from '@/i18n/dictionaries';
 import { highlights } from '@/i18n/highlights';
 import { series } from '@/lib/lumina-records';
 import { sortRepos } from '@/lib/repos';
@@ -10,7 +9,7 @@ import type { Projeto } from '@/lib/types';
 type Props = { lang: Locale };
 const github = 'https://github.com/glaucia86';
 
-export function Highlights({ lang, expanded = false }: Props & { expanded?: boolean }) {
+export function Highlights({ lang }: Props) {
   const t = highlights[lang];
   const gateway = series.find(s => s.id === 'mcp-gateway')!;
   return <section className="signal-log" id="mcp" aria-label={t.lab}>
@@ -19,16 +18,14 @@ export function Highlights({ lang, expanded = false }: Props & { expanded?: bool
         <p className="signal-label">{t.lab} · TypeScript</p>
         <h2>{t.series}</h2>
         <p>{t.intro}</p>
-        {expanded ? <ol>{gateway.parts.map(part => <li key={part.url}><a href={part.url} hrefLang="pt-BR">{part.titulo}</a></li>)}</ol>
-          : <Link href={`/${lang}/conteudo#mcp`}>{t.parts} →</Link>}
-        {expanded ? <a href={`${github}/mcp-gateway-typescript`}>{t.code} ↗</a>
-          : <Link href={`/${lang}/projetos#laboratorio`}>{getDictionary(lang).home.projectsLink} →</Link>}
+        <ol>{gateway.parts.map(part => <li key={part.url}><a href={part.url} hrefLang="pt-BR">{part.titulo}</a></li>)}</ol>
+        <a href={`${github}/mcp-gateway-typescript`}>{t.code} ↗</a>
       </article>
       <article id="livro">
         <p className="signal-label">{t.book} · Packt</p>
         <h2 lang="en">{book.name}</h2>
         <p>{t.by} · <time dateTime={book.published}>{new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(book.published))}</time></p>
-        {expanded && <p>{t.bookBody}</p>}
+        <p>{t.bookBody}</p>
         <a href={book.url} hrefLang="en">{t.read} ↗</a>
       </article>
     </div>

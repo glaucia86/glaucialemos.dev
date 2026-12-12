@@ -73,7 +73,7 @@ export function BootSequence({ lines, granted, skip, label, storageKey = BOOT_KE
         .to(overlay, { autoAlpha: 0, duration: .25, ease: "power2.out" });
     };
     // Paused until the page underneath has mounted (two frames), then it plays from the start.
-    const main = gsap.timeline({ paused: true, delay: .05, onComplete: () => close() }).timeScale(1.8);
+    const main = gsap.timeline({ paused: true, delay: .15, onComplete: () => close() });
     let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => main.play()); });
     main.call(() => play("boot"));
     if (CRESTS[variant]) main.to(q(".boot__crest-px"), { autoAlpha: 1, duration: .01, stagger: { each: .006, from: "random" } }, 0);

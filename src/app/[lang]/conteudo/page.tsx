@@ -114,7 +114,7 @@ export default async function Content({ params }: Props) {
     </div>
 
     {/* Chapter 2 — Crystal rings */}
-    <Highlights lang={lang} expanded />
+    <Highlights lang={lang} />
 
     <section className="chapter chapter--rings" id="aneis" aria-labelledby="rings-title">
       <div className="chapter__inner">

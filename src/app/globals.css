@@ -134,7 +134,7 @@ button,select,input,textarea {
   display: block;
   height: 2px;
   margin: 4px 0;
-  background: currentColor;
+  background: var(--surface-light);
   transition: transform .2s,opacity .2s;
 }
 

@@ -40,13 +40,12 @@ export function CrystalRings({ years, platforms, copy, locale }: Props) {
       <figcaption>{copy.yearsLabel}</figcaption>
       <ol className="rings__columns" style={{ "--years": years.length } as CSSProperties}>
         {years.map((item) => <li key={item.year} className="ring">
-          <a className="ring__button" href="#artigos" aria-describedby={`ring-year-${item.year}`}
+          <a className="ring__button" href="#artigos" aria-label={copy.year.replace("{year}", String(item.year)).replace("{n}", format.format(item.count))}
             onClick={(event) => { event.preventDefault(); open(item.year); }}>
-            <span className="ring__year">{item.year}</span>
-            <span className="ring__count">{format.format(item.count)}</span>
+            <span className="ring__count" aria-hidden="true">{format.format(item.count)}</span>
             <span className="ring__crystal" aria-hidden="true" style={{ "--h": item.count / max } as CSSProperties} />
+            <span className="ring__year" aria-hidden="true">{String(item.year).slice(2)}</span>
           </a>
-          <span hidden id={`ring-year-${item.year}`}>{copy.year.replace("{year}", String(item.year)).replace("{n}", format.format(item.count))}</span>
         </li>)}
       </ol>
     </figure>

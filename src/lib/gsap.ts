@@ -19,8 +19,8 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, DrawSVGPlugin, Flip, MotionPathPlugin, Physics2DPlugin, Draggable, InertiaPlugin, CustomEase, CustomWiggle, CustomBounce, TextPlugin, useGSAP);
 
 export const DESKTOP = "(min-width: 901px)";
-// Keep long touch heroes in native document flow while the text is read.
-export const HERO_OVERLAY = "(min-width: 901px) and (min-height: 600px) and (hover: hover) and (pointer: fine)";
+// Cover composition and hero choreography apply to every screen.
+export const HERO_OVERLAY = "(min-width: 0px)";
 // Independent long-form journeys keep their existing desktop choreography.
 export const WIDE_MOTION = "(min-width: 1200px) and (min-height: 680px) and (hover: hover) and (pointer: fine)";
 export const FINE_POINTER = "(hover: hover) and (pointer: fine)";

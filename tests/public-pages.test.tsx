@@ -36,7 +36,7 @@ it.each(locales)('links the Atlas, approved photos, book, series and studies in 
   expect(kit).not.toContain('credibility-gallery');
   expect(kit).not.toContain('glaucia-2019.webp');
   expect(kit.match(/ download=/g)).toHaveLength(2);
-  const content = renderToStaticMarkup(<Highlights lang={lang} expanded />);
+  const content = renderToStaticMarkup(<Highlights lang={lang} />);
   expect(content).toContain(book.name);
   expect(content.match(/href="https:\/\/glaucialemos.hashnode.dev\//g)).toHaveLength(2);
   const lab = renderToStaticMarkup(<LabNotes lang={lang} repos={getProjetos()} />);

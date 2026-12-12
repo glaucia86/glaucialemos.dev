@@ -48,8 +48,6 @@ export function SiteChrome({ lang, dictionary, children }: Readonly<{ lang: Loca
     const stop = whenBootDone(() => { timer = setTimeout(() => {
       let seen = true;
       try { seen = localStorage.getItem(SOUND_INVITE_KEY) === "1"; } catch { /* No storage: no invitation. */ }
-      // Small screens already have sound and radio controls. Keep the first view clear.
-      if (matchMedia(MOBILE_EGG_QUERY).matches || location.hash) return;
       if (!seen && !isSoundEnabled()) setInvite(true); else setGuideReady(true);
     }, 1500); });
     return () => { stop(); clearTimeout(timer); };

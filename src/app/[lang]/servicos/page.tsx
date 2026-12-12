@@ -98,12 +98,6 @@ export default async function Services({params,searchParams}:Props){
       <DiscoveryCount page="services" label={a.discoveries} className="aurelia-discoveries"/>
       <div className="hero-bar" aria-hidden="true"><span className="hero-bar__caption"><span className="pixel-mark"/>{a.hero.caption}</span><span className="hero-bar__ticker"><span className="hero-bar__track">{[...ticker,...ticker].map((item,i)=><span key={i}>{item}<b>◆</b></span>)}</span></span><span className="hero-bar__scroll">{a.hero.scroll}<i/></span></div>
     </div>
-    <div className="speaker-links">
-      <a href="#formatos">{commercial[lang].formatsLink}</a>
-      <a href="#como">{s.steps.title}</a>
-      <a href="#lista-de-espera">{d.services.waitlist}</a>
-      <a href="#contato">{d.home.primaryCta}</a>
-    </div>
     <OfferFormats lang={lang}/>
     <section className="chapter chapter--orbits" id="orbitas" aria-labelledby="orbits-title"><div className="chapter__inner">
       <div className="chapter-head"><div><ChapterTag code={chapterCode(1)} label={label(1)}/><h2 id="orbits-title" data-reveal="lines">{a.rings.title}</h2></div></div>
