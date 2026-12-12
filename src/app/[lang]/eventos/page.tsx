@@ -1,6 +1,7 @@
 import "../../home.css";
 import "../../atlas.css";
-import { SpeakerLinks } from "@/components/Highlights";
+import "../../organizer.css";
+import { OrganizerMaterials } from "@/components/events/OrganizerMaterials";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -127,8 +128,6 @@ export default async function Events({ params, searchParams }: Props) {
       years={timeline.map(({ year }) => ({ year, names: orbitOf(year, events).presencial.map((event) => event.nome), cities: places.filter((city) => city.first <= year).length, remote: timeline.filter((row) => row.year <= year).reduce((sum, row) => sum + row.remoto, 0) }))} />
 
     {/* Chapter 2 — The globe */}
-    <SpeakerLinks lang={lang} />
-
     <section className="chapter chapter--atlas" id="atlas" aria-labelledby="atlas-title">
       <div className="chapter__inner">
         <div className="chapter-head"><div>
@@ -172,6 +171,7 @@ export default async function Events({ params, searchParams }: Props) {
           <h2 id="log-title" data-reveal="lines">{a.log.title}</h2>
           <p data-reveal="up">{a.log.intro}</p>
         </div></div>
+        <OrganizerMaterials lang={lang} />
         <EventLog events={logEvents} initial={filters} path={path} copy={a.log} formats={a.formats} languages={a.languages} types={d.events.types} locale={locale} />
         <p className="log__note">{d.events.note}</p>
       </div>

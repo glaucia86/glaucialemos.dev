@@ -7,7 +7,7 @@ export const highlights = {
     approval: 'Duas aprovações, um orçamento', approvalBody: 'Duas compras de 7 mil podem passar pela mesma verificação de saldo de 10 mil. No Procurement Hub, reproduza a corrida entre as aprovações e confira o saldo no PostgreSQL após as duas transações.',
     guide: 'Explorar o laboratório', book: 'Livro publicado', read: 'Ver na Amazon', by: 'Com Salim Laimeche',
     bookBody: 'Como construir aplicações com agentes de IA, conectar ferramentas e levar o projeto à produção. Livro em inglês.',
-    kit: 'Kit para eventos', recommendations: 'Ler recomendações no LinkedIn',
+    talks: 'Ver todas as palestras', recommendations: 'Ler recomendações no LinkedIn',
   },
   en: {
     proposal: 'Get a proposal', lab: 'In the lab', series: 'Build your first MCP server',
@@ -17,7 +17,7 @@ export const highlights = {
     approval: 'Two approvals, one budget', approvalBody: 'Two purchases of 7,000 can both pass the same check against a budget of 10,000. Reproduce the race between approvals in Procurement Hub, then check the PostgreSQL balance after both transactions.',
     guide: 'Explore the lab', book: 'Published book', read: 'View on Amazon', by: 'With Salim Laimeche',
     bookBody: 'Build applications with AI agents, connect tools and move from prototype to production. Written in English.',
-    kit: 'Speaker kit', recommendations: 'Read recommendations on LinkedIn',
+    talks: 'View all talks', recommendations: 'Read recommendations on LinkedIn',
   },
   es: {
     proposal: 'Pedir propuesta', lab: 'En el laboratorio', series: 'Crea tu primer servidor MCP',
@@ -27,6 +27,6 @@ export const highlights = {
     approval: 'Dos aprobaciones, un presupuesto', approvalBody: 'Dos compras de 7 mil pueden superar la misma verificación de saldo de 10 mil. En Procurement Hub, reproduce la carrera entre las aprobaciones y comprueba el saldo en PostgreSQL después de ambas transacciones.',
     guide: 'Explorar el laboratorio', book: 'Libro publicado', read: 'Ver en Amazon', by: 'Con Salim Laimeche',
     bookBody: 'Cómo crear aplicaciones con agentes de IA, conectar herramientas y llevar el proyecto a producción. Libro en inglés.',
-    kit: 'Kit para eventos', recommendations: 'Leer recomendaciones en LinkedIn',
+    talks: 'Ver todas las charlas', recommendations: 'Leer recomendaciones en LinkedIn',
   },
 };

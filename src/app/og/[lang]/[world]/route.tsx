@@ -2,7 +2,6 @@ import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
-import { speaker } from '@/i18n/speaker';
 import { worlds, publicWorlds, type World } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -18,7 +17,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ lang: stri
   const { nav } = getDictionary(lang);
   const titles = {
     home: 'Galáxia Encantada', sobre: nav.about, projetos: nav.projects, eventos: nav.events,
-    conteudo: nav.content, servicos: nav.services, 'speaker-kit': speaker[lang].title,
+    conteudo: nav.content, servicos: nav.services,
   };
   const plate = await sharp(`public/galaxia/scenes/${worlds[key]}/background.webp`).resize(1200, 630).jpeg().toBuffer();
   const image = new ImageResponse(

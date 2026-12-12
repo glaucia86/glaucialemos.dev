@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { highlights } from '@/i18n/highlights';
 import type { Locale } from '@/i18n/config';
 import { experience, venueSources } from '@/data/prova-social';
 import { commercial } from '@/i18n/commercial';
@@ -19,7 +21,9 @@ export function ProfessionalExperience({ lang }: { lang: Locale }) {
     </div>
     <div className="credibility-venues credibility-experience" role="group" aria-label={copy.venues}>
       <p className="credibility-kicker">{copy.venues}</p>
-      <ul>{venueSources(getEventos()).map(venue => <li key={venue.name}><a href={venue.source} target="_blank" rel="noopener noreferrer">{venue.name}<span className="sr-only"> ({venue.year})</span></a></li>)}</ul>
+      <ul>{venueSources(getEventos()).map(venue => <li key={venue.name}><a href={venue.source} target="_blank" rel="noopener noreferrer">{venue.name}<span className="sr-only"> ({venue.year})</span></a></li>)}
+        <li><Link className="all-talks" href={`/${lang}/eventos?tipo=palestra#diario`}>{highlights[lang].talks} →</Link></li>
+      </ul>
     </div>
   </>;
 }

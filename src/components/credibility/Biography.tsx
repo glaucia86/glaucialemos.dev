@@ -20,13 +20,13 @@ export function Biography({ lang }: { lang: Locale }) {
   }
 
   return <section aria-labelledby="biography">
-    <h2 id="biography">{t.bio}</h2>
+    <h3 id="biography">{t.bio}</h3>
     <div role="group" aria-labelledby="biography" className="bio-options">
       {t.lengths.map((label, i) => <button type="button" key={label} aria-pressed={length === i}
         onClick={() => { setLength(i); setStatus(''); }}>{label}</button>)}
     </div>
     {paragraphs.map(text => <p key={text}>{text}</p>)}
-    <button className="button" type="button" onClick={copy}>{t.copy}</button>
+    <button className="bio-copy" type="button" onClick={copy}>{t.copy}</button>
     <p role="status">{status}</p>
   </section>;
 }

@@ -36,10 +36,15 @@ try {
     }
 
     await page.goto(`${base}/${lang}/speaker-kit`);
-    await expect(page.locator('a[download]')).toHaveCount(2);
+    await expect(page).toHaveURL(`${base}/${lang}/eventos?tipo=palestra#diario`);
+    await expect(page.locator('.log select[name="tipo"]')).toHaveValue('palestra');
+    const materials = page.locator('#organizacao');
+    await expect(materials.locator('.bio-options')).toBeHidden();
+    await materials.locator('summary').click();
+    await expect(materials.locator('a[download]')).toHaveCount(2);
     await page.locator('.bio-options button').last().click();
     await expect(page.locator('.bio-options button').last()).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('.speaker-kit__body .primary').click();
+    await materials.locator('.primary').click();
     await expect(page).toHaveURL(`${base}/${lang}/servicos?assunto=palestra#contato`);
     const panel = page.locator('#contato');
     await expect(panel.locator('[name=service]:checked')).toHaveValue('palestras');

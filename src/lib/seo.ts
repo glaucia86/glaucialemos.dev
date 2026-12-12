@@ -6,7 +6,7 @@ import { book, professionalRole } from '@/data/profile';
 export const origin = 'https://glaucialemos.dev';
 export const worlds = {
   home: 'earth-observatory', sobre: 'niveora', projetos: 'mars-lab', conteudo: 'lumina',
-  eventos: 'earth-orbit', servicos: 'aurelia', 'speaker-kit': 'earth-orbit',
+  eventos: 'earth-orbit', servicos: 'aurelia',
 } as const;
 export type World = keyof typeof worlds;
 export const publicWorlds = Object.keys(worlds) as World[];

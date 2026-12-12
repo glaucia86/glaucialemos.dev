@@ -68,9 +68,9 @@ export function LabNotes({ lang, repos }: Props & { repos: Projeto[] }) {
   </section>;
 }
 
-export function SpeakerLinks({ lang }: Props) {
+export function SpeakerLinks({ lang, showTalks = true }: Props & { showTalks?: boolean }) {
   return <div className="speaker-links">
-    <Link href={`/${lang}/speaker-kit`}>{highlights[lang].kit} →</Link>
+    {showTalks && <Link href={`/${lang}/eventos?tipo=palestra#diario`}>{highlights[lang].talks} →</Link>}
     <a href={recommendations}>{highlights[lang].recommendations} ↗</a>
   </div>;
 }

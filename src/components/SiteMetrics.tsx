@@ -20,7 +20,7 @@ export function SiteMetrics() {
       if (!link) return;
       if (link.hash === '#contato') report('contact', 1);
       if (link.hash === '#lista-de-espera') report('waitlist', 1);
-      if (link.pathname.endsWith('/speaker-kit')) report('speaker-kit', 1);
+      if (link.hash === '#diario' && new URLSearchParams(link.search).get('tipo') === 'palestra') report('talks', 1);
       if (link.closest('#livro')) report('book', 1);
     }
     document.addEventListener('click', action, true);

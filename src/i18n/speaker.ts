@@ -2,7 +2,7 @@ import { book } from '@/data/profile';
 
 export const speaker = {
   pt: {
-    title: 'Kit para eventos', description: 'Biografias, fotos, temas e gravações de Glaucia Lemos para quem organiza conferências e encontros de tecnologia.',
+    title: 'Para quem organiza eventos · Bio e fotos',
     bio: 'Biografia', lengths: ['Curta', 'Média', 'Completa'], copy: 'Copiar biografia', copied: 'Biografia copiada', manual: 'Selecione a biografia acima para copiar.',
     photos: 'Fotos para divulgação', download: 'Baixar foto', archive: 'Materiais de palestras', languages: 'Palestras em português, inglês e espanhol',
     paragraphs: [
@@ -12,7 +12,7 @@ export const speaker = {
     ],
   },
   en: {
-    title: 'Speaker kit', description: 'Bios, photos, topics and recordings of Glaucia Lemos for conference and meetup organizers.',
+    title: 'For event organizers · Bio and photos',
     bio: 'Biography', lengths: ['Short', 'Medium', 'Full'], copy: 'Copy bio', copied: 'Bio copied', manual: 'Select the bio above to copy it.',
     photos: 'Event photos', download: 'Download photo', archive: 'Talk materials', languages: 'Talks in Portuguese, English and Spanish',
     paragraphs: [
@@ -22,7 +22,7 @@ export const speaker = {
     ],
   },
   es: {
-    title: 'Kit para eventos', description: 'Biografías, fotos, temas y grabaciones de Glaucia Lemos para quienes organizan conferencias y encuentros de tecnología.',
+    title: 'Para quienes organizan eventos · Biografía y fotos',
     bio: 'Biografía', lengths: ['Corta', 'Media', 'Completa'], copy: 'Copiar biografía', copied: 'Biografía copiada', manual: 'Selecciona la biografía de arriba para copiarla.',
     photos: 'Fotos para difusión', download: 'Descargar foto', archive: 'Materiales de charlas', languages: 'Charlas en portugués, inglés y español',
     paragraphs: [

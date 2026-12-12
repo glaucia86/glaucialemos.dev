@@ -185,7 +185,9 @@ O fluxo [Revisão semanal da Galáxia](.github/workflows/editorial.yml) roda às
 
 Para gerar apenas o relatório local, rode `node scripts/editorial-review.mjs` com Node 24. A opção `--feeds-only` pula a checagem de links. O relatório `editorial-review.md` fica fora do Git.
 
-A instrumentação emite o evento local `galaxia:metric` para LCP, INP, CLS e cliques de contato, lista de espera, livro e kit. O conteúdo se limita a `name` e `value`. Para conferir os sinais, execute `window.addEventListener("galaxia:metric", e => console.log(e.detail))` no console do navegador. Nenhum dado é enviado a serviços de analytics.
+A seção **Onde já palestrei** em Serviços abre o Diário de bordo com o filtro de palestras. Bio e fotos ficam no próprio Diário, em **Para quem organiza eventos**. O endereço antigo `/pt/speaker-kit` e as versões em inglês e espanhol redirecionam para esse histórico.
+
+A instrumentação emite o evento local `galaxia:metric` para LCP, INP, CLS e cliques de contato, lista de espera, livro e histórico de palestras. O conteúdo se limita a `name` e `value`. Para conferir os sinais, execute `window.addEventListener("galaxia:metric", e => console.log(e.detail))` no console do navegador. Nenhum dado é enviado a serviços de analytics.
 
 <a id="accessibility"></a>
 

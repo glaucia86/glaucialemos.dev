@@ -114,7 +114,7 @@ export default async function Services({params,searchParams}:Props){
       <div className="chapter-head"><div><ChapterTag code={chapterCode(2)} label={label(2)}/><h2 id="proof-title" data-reveal="lines">{s.proof.title}</h2><p data-reveal="up">{s.proof.intro}</p></div></div>
       <ProofConstellation stars={proofStars(lang, undefined, totals(repos).stars)} copy={s.proof} locale={lang}/>
     </div></section>
-    <SpeakerLinks lang={lang} />
+    <SpeakerLinks lang={lang} showTalks={false} />
 
     <ApprovedTestimonials items={testimonials} lang={lang} label={d.services.testimonials} code={code(3)}/>
     <ChapterJump code={chapterCode(3)} label={label(3)}/>
