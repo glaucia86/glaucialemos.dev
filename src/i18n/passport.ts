@@ -2,15 +2,15 @@ export const passport = {
   pt: {
     tabs: ['Carimbos', 'Favoritos', 'Novidades', 'Bastidores'],
     close: 'Fechar passaporte', worlds: 'mundos', secrets: 'segredos', hidden: 'Uma estrela fora do mapa',
-    last: 'Epílogo', here: 'Você está aqui', stamped: 'Visitado', next: 'Visitar', resume: 'Voltar para',
+    last: 'Epílogo', here: 'Você está aqui', stamped: 'Visitado', next: 'Visitar', resume: 'Voltar para', resumeArticle: 'Voltar para o',
     route: 'Cada visita rende um carimbo. Escolha um mundo para viajar.',
     pet: 'Fazer carinho', happy: 'Prince adorou o carinho! Ele vai lembrar deste lugar.',
-    friend: 'Prince reconheceu você! Ele guardou uma lembrança de',
+    friend: 'O Prince se lembra do seu carinho', place: 'em', placeArticle: 'no',
     signal: 'Prince reconheceu seu sinal no rádio. Agora ele acompanha você.',
     notes: [
       'Prince encostou o focinho na lente. Lá de cima, o observatório parece uma estrela.',
       'Duas trilhas na neve de Nivéora. Uma é sua. A outra tem quatro patinhas.',
-      'Prince trouxe um pouco da poeira de Marte para o laboratório.',
+      'Ainda tem poeira vermelha de Marte nas patinhas dele.',
       'Prince fareja o mapa à procura de uma cidade que vocês já conhecem.',
       'Prince deixou uma flor do jardim de Aurélia entre as páginas do passaporte.',
       'Prince se enroscou entre os livros de Lúmina. Qual vamos ler primeiro?',
@@ -26,7 +26,7 @@ export const passport = {
     latest: 'Último artigo', book: 'Livro publicado', agenda: 'Próximos eventos no Atlas',
     seasons: ['Verão', 'Outono', 'Inverno', 'Primavera'], skies: ['Pipa', 'Folha', 'Cristal', 'Tulipa'],
     season: 'Céu do Brasil', collect: 'Acenda as quatro estrelas para ganhar o selo da estação.',
-    star: 'Estrela', earned: 'Constelação completa! Seu cartão ganhou o selo de', seals: 'Selos',
+    star: 'Estrela', earned: 'Constelação completa! Seu cartão ganhou o selo de',
     making: 'Como nasce o Observatório', layers: ['Cenário', 'Glaucia', 'Prince'],
     stage: [
       'Tudo começa com a ilustração do Observatório. A aurora e a cúpula fazem parte do mesmo céu.',
@@ -38,10 +38,10 @@ export const passport = {
   en: {
     tabs: ['Stamps', 'Favorites', 'News', 'Behind the scenes'],
     close: 'Close passport', worlds: 'worlds', secrets: 'secrets', hidden: 'A star off the map',
-    last: 'Epilogue', here: 'You are here', stamped: 'Visited', next: 'Visit', resume: 'Back to',
+    last: 'Epilogue', here: 'You are here', stamped: 'Visited', next: 'Visit', resume: 'Back to', resumeArticle: 'Back to the',
     route: 'Each visit earns a stamp. Choose a world to travel to.',
     pet: 'Pet Prince', happy: 'Prince loved that! He’ll remember this place.',
-    friend: 'Prince recognizes you! He remembers your time together at',
+    friend: 'Prince remembers when you petted him', place: 'on', placeArticle: 'at the',
     signal: 'Prince recognized your radio signal. He’s coming along for the ride.',
     notes: [
       'Prince pressed his nose to the lens. From above, the observatory looks like a star.',
@@ -62,7 +62,7 @@ export const passport = {
     latest: 'Latest article', book: 'Published book', agenda: 'Upcoming events on Atlas',
     seasons: ['Summer', 'Fall', 'Winter', 'Spring'], skies: ['Kite', 'Leaf', 'Crystal', 'Tulip'],
     season: 'Brazilian skies', collect: 'Light up all four stars to earn the seasonal stamp.',
-    star: 'Star', earned: 'Constellation complete! You earned the stamp for', seals: 'Stamps',
+    star: 'Star', earned: 'Constellation complete! You earned the stamp for',
     making: 'Building the Observatory', layers: ['Scenery', 'Glaucia', 'Prince'],
     stage: [
       'Start with the Observatory illustration. The aurora and dome are part of the same sky.',
@@ -74,10 +74,10 @@ export const passport = {
   es: {
     tabs: ['Sellos', 'Favoritos', 'Novedades', 'Entre bastidores'],
     close: 'Cerrar pasaporte', worlds: 'mundos', secrets: 'secretos', hidden: 'Una estrella fuera del mapa',
-    last: 'Epílogo', here: 'Estás aquí', stamped: 'Visitado', next: 'Visitar', resume: 'Volver a',
+    last: 'Epílogo', here: 'Estás aquí', stamped: 'Visitado', next: 'Visitar', resume: 'Volver a', resumeArticle: 'Volver al',
     route: 'Cada visita deja un sello. Elige un mundo para viajar.',
     pet: 'Acariciar a Prince', happy: '¡A Prince le encantó la caricia! Recordará este lugar.',
-    friend: '¡Prince te reconoce! Guarda un recuerdo de',
+    friend: 'Prince recuerda tus caricias', place: 'en', placeArticle: 'en el',
     signal: 'Prince reconoció tu señal de radio y se suma al viaje.',
     notes: [
       'Prince acercó el hocico a la lente. Desde arriba, el observatorio parece una estrella.',
@@ -98,7 +98,7 @@ export const passport = {
     latest: 'Último artículo', book: 'Libro publicado', agenda: 'Próximos eventos en Atlas',
     seasons: ['Verano', 'Otoño', 'Invierno', 'Primavera'], skies: ['Cometa', 'Hoja', 'Cristal', 'Tulipán'],
     season: 'Cielo de Brasil', collect: 'Enciende las cuatro estrellas para conseguir el sello de temporada.',
-    star: 'Estrella', earned: '¡Constelación completa! Ganaste el sello de', seals: 'Sellos',
+    star: 'Estrella', earned: '¡Constelación completa! Ganaste el sello de',
     making: 'Cómo nace el Observatorio', layers: ['Escenario', 'Glaucia', 'Prince'],
     stage: [
       'Todo empieza con la ilustración del Observatorio. La aurora y la cúpula comparten el mismo cielo.',

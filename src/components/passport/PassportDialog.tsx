@@ -34,7 +34,7 @@ export default function PassportDialog({ lang, title, journal, current, found, l
     const locked = path === null && !revealed;
     const stamped = !locked && journal.visits.includes(scene);
     return {
-      scene, stamped, color: colors[index],
+      scene, stamped, color: colors[index], article: path === '' || path === null,
       name: path === null && revealed ? t.last : WORLD_NAMES[lang][index],
       href: locked ? null : `/${lang}${path ?? lastPath}`,
       art: locked ? null : plate(scene),
@@ -46,7 +46,7 @@ export default function PassportDialog({ lang, title, journal, current, found, l
   const backdrop = current ?? 'earth-observatory';
   const memory = stamps.find(s => s.scene === journal.paw && s.href);
   const familiar = found.some(id => pawSignals.has(id));
-  const message = pet ? t.happy : memory ? `${t.friend} ${memory.name}.` : familiar ? t.signal : t.notes[page];
+  const message = pet ? t.happy : memory ? `${t.friend} ${memory.article ? t.placeArticle : t.place} ${memory.name}.` : familiar ? t.signal : t.notes[page];
 
   useEffect(() => {
     const node = dialog.current!;
@@ -78,7 +78,7 @@ export default function PassportDialog({ lang, title, journal, current, found, l
       <div className="pp-panel" role="region" aria-label={t.tabs[tab]}>
         {tab === 0 && <>
           <p className="pp-route">{journal.paused ? t.paused : t.route}
-            {previous?.href && <Link prefetch={false} href={previous.href}>↶ {t.resume} {previous.name}</Link>}
+            {previous?.href && <Link prefetch={false} href={previous.href}>↶ {previous.article ? t.resumeArticle : t.resume} {previous.name}</Link>}
           </p>
           <ol className="pp-marks">
             {stamps.map(({ scene, name, href, art, color, stamped }, index) => {

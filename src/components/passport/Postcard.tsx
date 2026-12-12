@@ -3,7 +3,7 @@ import type { Locale } from '@/i18n/config';
 import { passport } from '@/i18n/passport';
 import { EGGS } from '@/lib/eggs';
 import type { World } from '@/lib/passport';
-import { plate, prince } from './illustrations';
+import { patterns, plate, prince } from './illustrations';
 
 type Card = {
   scene: World; lang: Locale; title: string; paw: boolean; secrets: number; seasons: number[];
@@ -43,7 +43,9 @@ async function renderCard({ scene, lang, title, stamps, secrets, seasons, paw }:
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, 1400, 680);
   const scrim = ctx.createLinearGradient(0, 0, 1030, 0);
-  scrim.addColorStop(0, 'rgba(8,15,35,.94)'); scrim.addColorStop(1, 'rgba(8,15,35,0)');
+  scrim.addColorStop(0, 'rgba(8,15,35,.94)');
+  scrim.addColorStop(.82, 'rgba(8,15,35,.54)');
+  scrim.addColorStop(1, 'rgba(8,15,35,0)');
   ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, 1400, 680);
   const height = Math.min(365, 348 * dog.height / dog.width);
@@ -52,7 +54,21 @@ async function renderCard({ scene, lang, title, stamps, secrets, seasons, paw }:
   label('GL–OS   /   GALÁXIA ENCANTADA', 74, 108, 27, gold, 750);
   label(title, 70, 237, 72, '#ffffff', 880);
   label(`${images.filter(Boolean).length}/7 ${t.worlds}   ✦   ${secrets}/${EGGS.length} ${t.secrets}`, 75, 318, 35, mint, 850);
-  if (seasons.length) label(seasons.map(i => t.seasons[i]).join('   +   '), 75, 387, 28, gold, 899);
+  // A miniature of each completed sky, in the same order in which the stars appear.
+  seasons.forEach((season, i) => {
+    const x = 74 + 220 * i;
+    const color = [gold, '#ffaf8a', '#92f1ff', '#ffbddd'][season];
+    ctx.fillStyle = navy; ctx.fillRect(x, 356, 207, 66);
+    ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.strokeRect(x, 356, 207, 66);
+    ctx.fillStyle = color; ctx.beginPath();
+    for (const [u, v] of patterns[season]) {
+      const sx = x + 6 + u * .55, sy = 362 + v * .54;
+      ctx.lineTo(sx, sy); ctx.fillRect(sx - 3, sy - 3, 6, 6);
+    }
+    ctx.closePath(); ctx.stroke();
+    label(t.seasons[season], x + 67, 384, 22, color, 127);
+    label(t.skies[season], x + 67, 407, 17, '#d6deeb', 127);
+  });
 
   ctx.textAlign = 'center';
   stamps.forEach(({ color, name }, i) => {

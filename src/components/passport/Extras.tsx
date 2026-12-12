@@ -5,7 +5,7 @@ import { passport } from '@/i18n/passport';
 import { book } from '@/data/profile';
 import { seasonAt, type Passport } from '@/lib/passport';
 import type { Artigo } from '@/lib/types';
-import { plate, prince } from './illustrations';
+import { patterns, plate, prince } from './illustrations';
 import { update } from './journal';
 
 
@@ -33,14 +33,6 @@ export function MakingOf({ lang }: { lang: Locale }) {
     </div>
   </div>;
 }
-
-// Imaginary constellations in a 100 × 100 viewport. No time limit or drag gesture.
-const patterns = [
-  [[49, 14], [78, 45], [46, 87], [22, 38]],
-  [[75, 15], [70, 60], [25, 85], [30, 42]],
-  [[50, 14], [74, 50], [50, 86], [26, 50]],
-  [[20, 20], [50, 47], [80, 20], [50, 84]],
-];
 
 export function News({ lang, latest, seasons }: { lang: Locale; latest: Artigo; seasons: number[] }) {
   const t = passport[lang];
