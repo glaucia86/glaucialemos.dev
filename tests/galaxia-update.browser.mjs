@@ -15,6 +15,7 @@ try {
     const contact = await mockContact(page, base);
     await page.goto(`${base}/${lang}`);
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.hero-copy .hero-role')).toHaveText('Principal Software Engineer · Applied AI');
     await expect(page.locator('.hero-copy .primary')).toBeInViewport({ ratio: 1 });
     assert.equal(await page.locator('.site-header .menu-toggle').isVisible(), width < 1200);
     const header = await page.locator('.site-header').evaluate(el => el.scrollWidth <= el.clientWidth + 1);
@@ -42,8 +43,14 @@ try {
     await expect(materials.locator('.bio-options')).toBeHidden();
     await materials.locator('summary').click();
     await expect(materials.locator('a[download]')).toHaveCount(2);
-    await page.locator('.bio-options button').last().click();
-    await expect(page.locator('.bio-options button').last()).toHaveAttribute('aria-pressed', 'true');
+    for (const length of await materials.locator('.bio-options button').all()) {
+      await length.click();
+      await expect(length).toHaveAttribute('aria-pressed', 'true');
+      const bio = materials.locator('section[aria-labelledby="biography"]');
+      for (const title of ['Principal Software Engineer', 'Microsoft MVP', 'Codex Ambassador', 'Devin Ambassador']) {
+        await expect(bio).toContainText(title);
+      }
+    }
     await materials.locator('.primary').click();
     await expect(page).toHaveURL(`${base}/${lang}/servicos?assunto=palestra#contato`);
     const panel = page.locator('#contato');

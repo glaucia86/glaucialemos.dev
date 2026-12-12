@@ -6,11 +6,13 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { buildCareer } from '@/lib/career';
 import { getCargos } from '@/lib/data';
 import { curateMilestones, formatExperiencePeriod } from '@/lib/home-curation';
+import { speaker } from '@/i18n/speaker';
+import { homeGraph } from '@/lib/seo';
 import { CARD_NOW } from '@/lib/mars-records';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/pt/sobre', useSearchParams: () => new URLSearchParams(), useRouter: () => ({ replace: vi.fn() }), notFound: () => { throw new Error('not found'); } }));
 
-const role = 'Senior Software Engineer | AI Engineer';
+const role = 'Principal Software Engineer · Applied AI';
 const taglines = { pt: 'Ajudo times a usar agentes de IA para escrever, testar e revisar código.', en: 'I help teams use AI agents to write, test and review code.', es: 'Ayudo a equipos a usar agentes de IA para escribir, probar y revisar código.' };
 const latestLabels = { pt: 'Experiência mais recente', en: 'Most recent experience', es: 'Experiencia más reciente' };
 
@@ -19,13 +21,28 @@ describe('company-independent professional profile', () => {
     const d = getDictionary(lang);
     expect(d.home.eyebrow).toBe(role);
     expect(d.home.value).toBe(taglines[lang]);
-    expect(d.about.intro).toContain({ pt: 'com foco em engenharia de IA', en: 'focused on AI engineering', es: 'con foco en ingeniería de IA' }[lang]);
+    expect(d.about.intro).toContain('Principal Software Engineer');
+    expect(d.about.intro).toContain({ pt: 'IA aplicada', en: 'applied AI', es: 'IA aplicada' }[lang]);
     expect(d.niveora.log.sheet[1][1]).toBe({ pt: 'Soluções de IA · Engenharia de software', en: 'AI solutions · Software engineering', es: 'Soluciones de IA · Ingeniería de software' }[lang]);
     expect(d.about.intro).toMatch(/comunidades|communities/);
     expect(d.holonet.crew.sheet[0][1]).toBe(role);
     expect(d.niveora.log.sheet[0][1]).toBe(role);
     const currentProfile = JSON.stringify({ home: d.home, about: d.about, intro: d.journey.intro, crew: d.holonet.crew, log: d.niveora.log });
     expect(currentProfile).not.toMatch(/ita[uú]|AI Transformation Lead|AI Lead/i);
+  });
+
+  it.each(locales)('keeps the profile, metadata and even the shortest speaker bio in sync in %s', lang => {
+    const d = getDictionary(lang);
+    expect(homeGraph(lang)['@graph'][0]).toMatchObject({ jobTitle: role });
+    expect(d.journey.intro).toContain('Principal Software Engineer');
+    const [shortBio] = speaker[lang].paragraphs;
+    expect(shortBio).toContain('Principal Software Engineer');
+    for (const recognition of ['Microsoft MVP', 'Codex Ambassador', 'Devin Ambassador']) {
+      expect(shortBio).toContain(recognition);
+      expect(d.about.mvp).toContain(recognition);
+      expect(d.holonet.crew.sheet[1][1]).toContain(recognition);
+      expect(d.holonet.hud.ticker).toContain(recognition.toUpperCase());
+    }
   });
 
   it('uses the same company-independent identity on the current Projects card', () => {

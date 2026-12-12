@@ -1,5 +1,8 @@
 // Shared by all three languages. Employment details belong in the career timeline.
-export const professionalRole = 'Senior Software Engineer | AI Engineer';
+export const professionalTitle = 'Principal Software Engineer';
+export const professionalRole = `${professionalTitle} · Applied AI`;
+export const communityTitles = ['Microsoft MVP', 'Codex Ambassador', 'Devin Ambassador'] as const;
+
 export const book = {
   name: 'Building Agentic AI Apps with Next.js and TypeScript',
   authors: ['Salim Laimeche', 'Glaucia Lemos'],
