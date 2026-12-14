@@ -5,7 +5,7 @@
     "estrelas": 3166,
     "linguagem": "TypeScript",
     "descricao": "Repositório responsável pelo Curso de TypeScript - Zero to Hero",
-    "forks": 272,
+    "forks": 271,
     "topicos": [],
     "criado": "2021-02-01",
     "atualizado": "2023-05-18"
@@ -3746,6 +3746,17 @@
     "atualizado": "2025-08-12"
   },
   {
+    "nome": "alem-do-prompt",
+    "url": "https://github.com/glaucia86/alem-do-prompt",
+    "estrelas": 0,
+    "linguagem": "HTML",
+    "descricao": "Além do Prompt. Palestra do Tech Leads Club sobre ontologias, grafos de conhecimento, contexto e processos em IA corporativa. Inclui uma simulação de reembolso em Reveal.js.",
+    "forks": 0,
+    "topicos": [],
+    "criado": "2026-12-12",
+    "atualizado": "2026-12-13"
+  },
+  {
     "nome": "capiconf2020-serverless-demo",
     "url": "https://github.com/glaucia86/capiconf2020-serverless-demo",
     "estrelas": 0,
@@ -3858,7 +3869,7 @@
       "typescript"
     ],
     "criado": "2026-10-21",
-    "atualizado": "2026-11-08"
+    "atualizado": "2026-12-12"
   },
   {
     "nome": "grokbot-enterprise-engineering-workshop",
@@ -3918,7 +3929,7 @@
       "visual-studio-code"
     ],
     "criado": "2020-04-23",
-    "atualizado": "2023-12-26"
+    "atualizado": "2026-12-12"
   },
   {
     "nome": "langchainjs-v1-live",
